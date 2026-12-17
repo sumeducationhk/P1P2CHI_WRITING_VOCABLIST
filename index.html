@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>節日奇幻密室樂園｜互動密室逃脫寫作遊戲</title>
+  <meta name="description" content="色彩繽紛、可愛畫風的節日密室逃脫學習網站，暢玩春節、中秋節、聖誕節三大主題密室，邊玩密室逃脫，邊打好寫作基礎。" />
+  <style>
+    :root {
+      --font-cute: 'PingFang HK', 'PingFang TC', 'Hiragino Sans CNS', 'Noto Sans TC', 'Microsoft JhengHei', ui-rounded, system-ui, sans-serif;
+      --bg-grad: linear-gradient(135deg, #FFF7E6 0%, #FFE8F3 48%, #E6F7FF 100%);
+      --panel-bg: rgba(255, 255, 255, 0.92);
+      --panel-border: #FFD166;
+      --accent-main: #FF5A5F;
+      --accent-sec: #FF9F1C;
+      --accent-soft: #FFF2CC;
+      --btn-shadow: #D63B40;
+      --text-main: #3B2820;
+      --text-sub: #6B4F43;
+      --pill-bg: #FFF5D6;
+    }
+
+    body[data-theme="hub"] {
+      --bg-grad: linear-gradient(135deg, #FFF6D6 0%, #FFE4F0 45%, #DCF6FF 100%);
+      --panel-bg: rgba(255, 255, 255, 0.93);
+      --panel-border: #FF9F43;
+      --accent-main: #FF5C8D;
+      --accent-sec: #FF9F1C;
+      --accent-soft: #FFF0F6;
+      --btn-shadow: #D4376A;
+      --text-main: #37253B;
+      --text-sub: #63496B;
+      --pill-bg: #FFF3D9;
+    }
+
+    body[data-theme="cny"] {
+      --bg-grad: linear-gradient(135deg, #FF4D4D 0%, #FF7A3D 45%, #FFD166 100%);
+      --panel-bg: rgba(255, 250, 240, 0.95);
+      --panel-border: #F59E0B;
+      --accent-main: #DC2626;
+      --accent-sec: #F59E0B;
+      --accent-soft: #FEF3C7;
+      --btn-shadow: #991B1B;
+      --text-main: #451A03;
+      --text-sub: #78350F;
+      --pill-bg: #FFE8B5;
+    }
+
+    body[data-theme="midautumn"] {
+      --bg-grad: linear-gradient(135deg, #1E1B4B 0%, #312E81 48%, #4C1D95 100%);
+      --panel-bg: rgba(254, 249, 238, 0.95);
+      --panel-border: #FBBF24;
+      --accent-main: #7C3AED;
+      --accent-sec: #F59E0B;
+      --accent-soft: #EDE9FE;
+      --btn-shadow: #5B21B6;
+      --text-main: #2E1065;
+      --text-sub: #5B4384;
+      --pill-bg: #FEF3C7;
+    }
+
+    body[data-theme="christmas"] {
+      --bg-grad: linear-gradient(135deg, #065F46 0%, #0EA5E9 52%, #E11D48 100%);
+      --panel-bg: rgba(255, 252, 250, 0.95);
+      --panel-border: #10B981;
+      --accent-main: #E11D48;
+      --accent-sec: #059669;
+      --accent-soft: #ECFDF5;
+      --btn-shadow: #9F1239;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --pill-bg: #FFE4E6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-cute);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* Decorative dot/candy background overlay */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.28) 2px, transparent 2px);
+      background-size: 28px 28px;
+      opacity: 0.7;
+    }
+
+    /* Ambient floating particles */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(108vh) translateX(24px) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(108vh) translateX(0) scale(0.9); opacity: 0; }
+      12% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-12vh) translateX(-18px) scale(1.06); opacity: 0; }
+    }
+
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.5; }
+      50% { transform: translateY(-12px) scale(1.18); opacity: 1; }
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88) translateY(8px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes fireworkPop {
+      0% { transform: scale(0.4); opacity: 1; }
+      70% { transform: scale(1.15); opacity: 0.95; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .anim-bounce { animation: gentleBounce 2.6s ease-in-out infinite; }
+    .anim-sway { animation: swaySlow 3.2s ease-in-out infinite; transform-origin: top center; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Toy-like 3D cards & buttons */
+    .cute-card {
+      background: var(--panel-bg);
+      border: 3px solid var(--panel-border);
+      border-radius: 26px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .cute-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      background: var(--accent-main);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--btn-shadow), 0 6px 14px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      font-size: 14px;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cute-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .cute-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--btn-shadow);
+    }
+
+    .cute-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .cute-btn-sec {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2.5px solid var(--panel-border);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+
+    .cute-btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #B45309, 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .cute-btn-green {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #047857, 0 6px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Word Chips */
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid #E5E7EB;
+      background: #FFFFFF;
+      color: #1F2937;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: var(--accent-sec);
+    }
+
+    .word-chip.selected {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+
+    .word-chip.used {
+      opacity: 0.42;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 4px 12px;
+      margin: 2px 4px;
+      border-radius: 12px;
+      border: 2.5px dashed #F59E0B;
+      background: #FFFBEB;
+      color: #B45309;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+
+    .blank-slot.active-blank {
+      border-style: solid;
+      border-color: #EC4899;
+      background: #FDF2F8;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22);
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: #3B82F6;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .blank-slot.correct {
+      border-style: solid;
+      border-color: #10B981;
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .blank-slot.wrong {
+      border-style: solid;
+      border-color: #EF4444;
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* Interactive SVG Hotspots */
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .svg-hotspot:hover {
+      filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 235, 130, 0.95));
+    }
+
+    .hotspot-pulse {
+      animation: pulseRing 1.8s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 14, 34, 0.62);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.97) translateY(6px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFEFA;
+      border: 4px solid var(--panel-border);
+      border-radius: 28px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.34);
+      padding: 20px;
+      position: relative;
+      animation: modalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hub Room Cards */
+    .room-card-cny {
+      background: linear-gradient(160deg, #FFF5F2 0%, #FFE4C4 100%);
+      border: 3.5px solid #F97316;
+    }
+
+    .room-card-mid {
+      background: linear-gradient(160deg, #F5F3FF 0%, #FEF3C7 100%);
+      border: 3.5px solid #8B5CF6;
+    }
+
+    .room-card-xmas {
+      background: linear-gradient(160deg, #ECFDF5 0%, #FFE4E6 100%);
+      border: 3.5px solid #10B981;
+    }
+
+    .room-card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .room-card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.16);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.22); border-radius: 8px; }
+
+    /* Toast */
+    #toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      max-width: 92vw;
+    }
+
+    .toast-pill {
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2.5px solid #FBBF24;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      animation: popIn 0.22s ease forwards;
+      text-align: center;
+    }
+
+    /* Highlighted idiom inside sentences */
+    .idiom-hl {
+      background: linear-gradient(180deg, transparent 58%, #FDE047 58%);
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 4px;
+      color: #9A3412;
+    }
+
+    /* =====================================================================
+       Self-Contained Vanilla CSS Layout, Typography, Colors & Responsive Rules
+       ===================================================================== */
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, textarea { font-family: inherit; }
+
+    /* Display & Visibility */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .relative { position: relative; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .pointer-events-none { pointer-events: none; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .uppercase { text-transform: uppercase; }
+
+    /* Flex & Grid Alignment */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-5 { gap: 1.25rem; }
+
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    /* Sizing & Spacing */
+    .w-full { width: 100%; }
+    .w-14 { width: 3.5rem; }
+    .h-3 { height: 0.75rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-h-\[340px\] { max-height: 340px; }
+    .min-h-\[42px\] { min-height: 42px; }
+    .min-h-\[48px\] { min-height: 48px; }
+    .min-h-\[54px\] { min-height: 54px; }
+    .min-h-\[140px\] { min-height: 140px; }
+    .min-h-\[145px\] { min-height: 145px; }
+
+    .m-0 { margin: 0; }
+    .ml-0\.5 { margin-left: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-8 { padding: 2rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.15rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.3rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .leading-none { line-height: 1; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-loose { line-height: 2; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+
+    /* Radii, Borders, Shadows & Effects */
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border: 1px solid #E5E7EB; }
+    .border-0 { border-width: 0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-4 { border-width: 4px; border-style: solid; }
+    .border-t { border-top: 1px solid #E5E7EB; }
+    .border-dashed { border-style: dashed !important; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); }
+    .shadow-lg { box-shadow: 0 10px 18px -3px rgba(0,0,0,0.12), 0 4px 6px -4px rgba(0,0,0,0.08); }
+    .shadow-inner { box-shadow: inset 0 2px 6px 0 rgba(0,0,0,0.08); }
+    .drop-shadow-md { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.12)); }
+    .opacity-60 { opacity: 0.6; }
+
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.25s ease; }
+    .duration-500 { transition-duration: 500ms; }
+    .accent-pink-500 { accent-color: #EC4899; }
+
+    /* Backgrounds */
+    .bg-transparent { background-color: transparent; }
+    .bg-white { background-color: #FFFFFF; }
+    .bg-white\/70 { background-color: rgba(255, 255, 255, 0.7); }
+    .bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
+    .bg-white\/85 { background-color: rgba(255, 255, 255, 0.85); }
+    .bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }
+    .bg-gray-50 { background-color: #F9FAFB; }
+    .bg-gray-100 { background-color: #F3F4F6; }
+    .bg-amber-50 { background-color: #FFFBEB; }
+    .bg-amber-50\/75 { background-color: rgba(255, 251, 235, 0.75); }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
+    .bg-amber-50\/90 { background-color: rgba(255, 251, 235, 0.9); }
+    .bg-amber-100 { background-color: #FEF3C7; }
+    .bg-emerald-50 { background-color: #ECFDF5; }
+    .bg-emerald-50\/80 { background-color: rgba(236, 253, 245, 0.8); }
+    .bg-emerald-100 { background-color: #D1FAE5; }
+    .bg-red-50 { background-color: #FEF2F2; }
+    .bg-red-100 { background-color: #FEE2E2; }
+    .bg-red-600 { background-color: #DC2626; }
+    .bg-rose-50 { background-color: #FFF1F2; }
+    .bg-rose-50\/80 { background-color: rgba(255, 241, 242, 0.8); }
+    .bg-rose-100 { background-color: #FFE4E6; }
+    .bg-pink-50\/70 { background-color: rgba(253, 242, 248, 0.7); }
+    .bg-pink-500 { background-color: #EC4899; }
+    .bg-sky-50 { background-color: #F0F9FF; }
+    .bg-sky-100 { background-color: #E0F2FE; }
+    .bg-indigo-50 { background-color: #EEF2FF; }
+    .bg-purple-50 { background-color: #FAF5FF; }
+    .bg-purple-100 { background-color: #F3E8FF; }
+    .bg-purple-600 { background-color: #9333EA; }
+    .bg-gradient-to-r.from-amber-400.to-emerald-500 {
+      background-image: linear-gradient(to right, #FBBF24, #10B981);
+    }
+
+    /* Border Colors */
+    .border-black\/10 { border-color: rgba(0, 0, 0, 0.1); }
+    .border-gray-200 { border-color: #E5E7EB; }
+    .border-gray-300 { border-color: #D1D5DB; }
+    .border-gray-400 { border-color: #9CA3AF; }
+    .border-amber-200 { border-color: #FDE68A; }
+    .border-amber-300 { border-color: #FCD34D; }
+    .border-amber-400 { border-color: #FBBF24; }
+    .border-amber-500 { border-color: #F59E0B; }
+    .border-emerald-400 { border-color: #34D399; }
+    .border-emerald-500 { border-color: #10B981; }
+    .border-red-200 { border-color: #FECACA; }
+    .border-rose-200 { border-color: #FECDD3; }
+    .border-rose-400 { border-color: #FB7185; }
+    .border-pink-200 { border-color: #FBCFE8; }
+    .border-pink-300 { border-color: #F9A8D4; }
+    .border-sky-200 { border-color: #BAE6FD; }
+    .border-sky-300 { border-color: #7DD3FC; }
+    .border-indigo-200 { border-color: #C7D2FE; }
+    .border-purple-200 { border-color: #E9D5FF; }
+
+    /* Text Colors */
+    .text-white { color: #FFFFFF; }
+    .text-gray-400 { color: #9CA3AF; }
+    .text-gray-500 { color: #6B7280; }
+    .text-gray-600 { color: #4B5563; }
+    .text-gray-700 { color: #374151; }
+    .text-gray-800 { color: #1F2937; }
+    .text-gray-900 { color: #111827; }
+    .text-amber-100 { color: #FEF3C7; }
+    .text-amber-700 { color: #B45309; }
+    .text-amber-800 { color: #92400E; }
+    .text-amber-900 { color: #78350F; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065F46; }
+    .text-emerald-900 { color: #064E3B; }
+    .text-red-700 { color: #B91C1C; }
+    .text-rose-700 { color: #BE123C; }
+    .text-rose-800 { color: #9F1239; }
+    .text-rose-900 { color: #881337; }
+    .text-pink-700 { color: #BE185D; }
+    .text-pink-800 { color: #9D174D; }
+    .text-pink-900 { color: #831843; }
+    .text-sky-700 { color: #0369A1; }
+    .text-sky-800 { color: #075985; }
+    .text-sky-900 { color: #0C4A6E; }
+    .text-indigo-900 { color: #312E81; }
+    .text-purple-800 { color: #6B21A8; }
+
+    /* Interactive States */
+    .hover\:bg-amber-50:hover { background-color: #FFFBEB; }
+    .hover\:bg-amber-100:hover { background-color: #FEF3C7; }
+    .hover\:bg-amber-100\/70:hover { background-color: rgba(254, 243, 199, 0.7); }
+    .hover\:bg-pink-100:hover { background-color: #FCE7F3; }
+    .hover\:bg-rose-100\/70:hover { background-color: rgba(255, 228, 230, 0.7); }
+    .hover\:border-red-400:hover { border-color: #F87171; }
+    .hover\:border-purple-400:hover { border-color: #C084FC; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:border-pink-500:focus { border-color: #EC4899; }
+    .focus\:outline-none:focus { outline: none; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:inline { display: inline; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.3rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:w-16 { width: 4rem; }
+      .sm\:w-auto { width: auto; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:inline { display: inline; }
+      .md\:justify-start { justify-content: flex-start; }
+      .md\:text-left { text-align: left; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body data-theme="hub">
+  <div class="bg-pattern"></div>
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Top Festive Garland -->
+  <div id="garland-strip" class="relative z-20 w-full overflow-hidden pointer-events-none" style="height: 44px;"></div>
+
+  <!-- Persistent Top Bar -->
+  <header class="relative z-30 max-w-6xl mx-auto px-3 sm:px-5 pt-1 pb-3">
+    <div class="cute-card px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-home" onclick="goHub()" class="hidden cute-btn cute-btn-sec px-3 py-1.5 text-sm">
+          🏠 返回大廳
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="header-badge-icon" class="text-2xl leading-none">🎪</span>
+          <div class="min-w-0">
+            <h1 id="header-title" class="text-base sm:text-lg font-black tracking-wide truncate" style="color: var(--text-main);">
+              節日奇幻密室樂園
+            </h1>
+            <p id="header-sub" class="text-xs sm:text-sm font-semibold truncate" style="color: var(--text-sub);">
+              輕鬆玩轉詞彙與寫作！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="room-progress-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full font-extrabold text-sm border-2 border-amber-400 bg-amber-100 text-amber-900">
+          🔓 已解機關 <span id="room-progress-text">0/4</span>
+        </div>
+
+        <button onclick="openVocabBook()" class="cute-btn cute-btn-gold text-sm px-3.5 py-1.5">
+          📖 寫作寶典
+        </button>
+        <button onclick="openPortfolio()" class="cute-btn cute-btn-sec text-sm px-3.5 py-1.5">
+          📝 作品集 <span id="portfolio-count" class="ml-0.5 px-1.5 py-0.5 rounded-full text-xs bg-pink-500 text-white">0</span>
+        </button>
+
+        <!-- Audio Controls -->
+        <div class="flex items-center gap-1.5 bg-white/90 border-2 border-amber-300 rounded-full px-2.5 py-1 shadow-sm">
+          <button id="btn-music-toggle" onclick="toggleMusic()" class="text-sm font-extrabold px-2 py-0.5 rounded-full hover:bg-amber-100 transition cursor-pointer" title="開啟或暫停節日背景音樂">
+            🎵 音樂開
+          </button>
+          <span id="music-track-name" class="hidden md:inline text-xs font-bold text-amber-800 px-1">歡樂樂園曲</span>
+          <input id="music-volume" type="range" min="0" max="100" value="28" oninput="changeVolume(this.value)" class="w-14 sm:w-16 accent-pink-500 cursor-pointer" aria-label="音樂音量" />
+          <button id="btn-sfx-toggle" onclick="toggleSfx()" class="text-sm font-bold px-1.5 py-0.5 rounded-full hover:bg-amber-100 transition cursor-pointer" title="開啟或關閉音效">
+            🔊
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="relative z-20 max-w-6xl mx-auto px-3 sm:px-5 pb-14"></main>
+
+  <!-- Modals Container -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-box"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE VERBATIM BOOKLET DATA (Pages 22-26)
+    // =========================================================================
+    const BOOKLET_DATA = {
+      cny: {
+        id: 'cny',
+        name: '春節',
+        roomTitle: '喜氣洋洋迎新春大宅',
+        subtitle: '掃塵、貼春聯、拜年、逛年宵看花車，集齊3把鑰匙解開春節寫作大門！',
+        mascotName: '年年',
+        mascotRole: '醒獅小福星',
+        trackTitle: '喜氣洋洋迎春曲',
+        badgeTitle: '🏆 春節逃脫小作家',
+        categories: [
+          {
+            label: '活動',
+            words: [
+              '大掃除', '貼春聯', '佈置家居', '吃年夜飯',
+              '逛年宵市場', '穿新衣', '拜年', '討紅包',
+              '吃年糕', '放爆竹', '看獅子舞', '看煙火',
+              '看電影', '看花車匯演', '回鄉探親', '到外地旅遊'
+            ]
+          },
+          {
+            label: '應節食品 / 物品',
+            words: [
+              '年糕', '蘿蔔糕', '湯圓', '煎堆',
+              '瓜子', '糖果', '水仙', '桃花',
+              '四季桔', '紅包', '春聯', '花車',
+              '煙火', '新衣'
+            ]
+          },
+          {
+            label: '祝賀語',
+            words: [
+              '新春大吉', '新年快樂', '大吉大利', '如意吉祥',
+              '萬事如意', '心想事成', '笑口常開', '一團和氣',
+              '老少平安', '身體健康', '身強力壯', '龍馬精神',
+              '學業進步', '步步高升', '生意興隆', '一本萬利',
+              '財源廣進', '恭喜發財'
+            ]
+          }
+        ],
+        sentences: [
+          { text: '我們分工合作進行大掃除，把家裏打掃得煥然一新。', idioms: ['煥然一新', '大掃除'], note: '好詞「煥然一新」形容打掃後像新的一樣！' },
+          { text: '晚飯後，我們一家逛年宵市場。那裏人山人海，真熱鬧啊！', idioms: ['人山人海', '逛年宵市場'], note: '好詞「人山人海」生動寫出年宵人潮眾多。' },
+          { text: '清早起來，我穿上新衣服，然後給爸媽拜年，祝他們身體健康、萬事如意。', idioms: ['拜年', '身體健康', '萬事如意'], note: '用「清早起來……然後……」寫出事情順序！' },
+          { text: '我們目不轉睛地看着天空，每看見一個煙火升空，都一同歡呼拍掌。', idioms: ['目不轉睛', '煙火'], note: '好詞「目不轉睛」描寫看煙火看得十分專注。' },
+          { text: '音樂響起，十多輛五彩繽紛的花車和二十多支陣容鼎盛的表演隊伍，開始巡遊了。', idioms: ['五彩繽紛', '陣容鼎盛', '花車'], note: '「五彩繽紛」寫顏色，「陣容鼎盛」寫隊伍龐大！' }
+        ],
+        extraKeywords: ['煥然一新', '人山人海', '目不轉睛', '五彩繽紛', '陣容鼎盛', '新衣服', '獅子舞', '花車匯演']
+      },
+      midautumn: {
+        id: 'midautumn',
+        name: '中秋節',
+        roomTitle: '玉兔月光花燈庭園',
+        subtitle: '猜燈謎、點亮香港綵燈會、吹散烏雲見滿月，寫出中秋佳句逃出月光庭園！',
+        mascotName: '圓圓',
+        mascotRole: '月光小玉兔',
+        trackTitle: '花好月圓夜曲',
+        badgeTitle: '🏆 中秋逃脫小詩人',
+        categories: [
+          {
+            label: '活動',
+            words: ['賞月', '玩燈籠', '賞花燈', '吃月餅', '講嫦娥奔月的故事']
+          },
+          {
+            label: '應節食品 / 物品',
+            words: ['月餅', '水果', '柚子', '楊桃', '芋頭', '月亮', '燈籠', '花燈']
+          }
+        ],
+        sentences: [
+          { text: '晚上，不少市民帶着水果和月餅到公園賞月。', idioms: ['水果', '月餅', '賞月'], note: '寫清楚時間（晚上）、地點（公園）和人物活動！' },
+          { text: '玩具店裏既有傳統的兔子燈籠，也有新穎的卡通人物燈籠。', idioms: ['既有', '也有', '燈籠'], note: '句式「既有……也有……」能對比兩種不同事物！' },
+          { text: '每年中秋節，香港不少地方都會舉辦綵燈會，市民可以觀賞到美麗的大型花燈。', idioms: ['綵燈會', '花燈'], note: '加入地道詞彙「綵燈會」令文章更有香港生活氣息！' },
+          { text: '中秋節的晚上，月亮又圓又亮，象徵着人月兩團圓的意思。', idioms: ['又圓又亮', '人月兩團圓', '月亮'], note: '用「又……又……」描寫月亮，並點出團圓意義！' },
+          { text: '我們一邊賞月，一邊聽爸爸講嫦娥奔月的故事。', idioms: ['一邊', '賞月', '講嫦娥奔月的故事'], note: '句式「一邊……一邊……」描寫同時進行兩件事！' }
+        ],
+        extraKeywords: ['綵燈會', '又圓又亮', '人月兩團圓', '嫦娥奔月', '兔子燈籠', '既有', '一邊']
+      },
+      christmas: {
+        id: 'christmas',
+        name: '聖誕節',
+        roomTitle: '冬日繽紛聖誕糖果小屋',
+        subtitle: '佈置閃亮聖誕樹、準備火雞大餐、點亮維港高樓燈飾，寫一張溫馨聖誕卡逃出小屋！',
+        mascotName: '冬冬',
+        mascotRole: '紅鼻子小鹿精靈',
+        trackTitle: '叮叮噹歡樂聖誕曲',
+        badgeTitle: '🏆 聖誕逃脫小天使',
+        categories: [
+          {
+            label: '活動',
+            words: ['看聖誕燈飾', '送聖誕禮物', '送聖誕卡', '佈置聖誕樹', '吃聖誕大餐']
+          },
+          {
+            label: '應節食品 / 物品 / 人物',
+            words: ['火雞', '聖誕大餐', '聖誕樹', '聖誕燈飾', '聖誕禮物', '聖誕卡', '聖誕老人']
+          },
+          {
+            label: '祝賀語',
+            words: ['聖誕快樂', '新年快樂', '新年進步']
+          }
+        ],
+        sentences: [
+          { text: '聖誕節快到了，百貨公司和商店都擠滿了選購聖誕禮物的人潮。', idioms: ['擠滿了', '聖誕禮物', '人潮'], note: '「擠滿了……的人潮」生動寫出節日前的熱鬧購物氣氛！' },
+          { text: '聖誕節當天，爸爸、媽媽帶我和弟弟出外吃了一頓豐富的聖誕大餐。', idioms: ['一頓豐富的', '聖誕大餐'], note: '學會量詞配搭「一頓豐富的聖誕大餐」！' },
+          { text: '弟弟畫了一張聖誕卡送給媽媽，讓媽媽十分驚喜。', idioms: ['聖誕卡', '十分驚喜'], note: '寫出收禮物者的感受「讓……十分驚喜」，文章更有溫度！' },
+          { text: '我和媽媽在家中佈置聖誕樹，興高采烈地迎接聖誕節的來臨。', idioms: ['佈置聖誕樹', '興高采烈'], note: '好詞「興高采烈」表現非常開心的心情！' },
+          { text: '高樓大廈上掛滿了五彩繽紛的聖誕燈飾，叫人目不暇接。', idioms: ['五彩繽紛', '聖誕燈飾', '目不暇接'], note: '成語「目不暇接」形容燈飾太多太美，看不過來！' }
+        ],
+        extraKeywords: ['十分驚喜', '興高采烈', '五彩繽紛', '目不暇接', '一頓豐富', '擠滿了']
+      }
+    };
+
+    // Helper: get full keyword list for a festival
+    function getAllFestivalWords(festId) {
+      const f = BOOKLET_DATA[festId];
+      const list = [];
+      f.categories.forEach(c => c.words.forEach(w => list.push(w)));
+      f.extraKeywords.forEach(w => { if (!list.includes(w)) list.push(w); });
+      return list;
+    }
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (Safe localStorage wrapper)
+    // =========================================================================
+    const STORAGE_KEY = 'festival_escape_room_v1';
+    const DEFAULT_STATE = {
+      screen: 'hub', // 'hub' | 'cny' | 'midautumn' | 'christmas'
+      musicEnabled: true,
+      sfxEnabled: true,
+      volume: 0.28,
+      progress: {
+        cny: { locks: { clean: false, greet: false, feast: false, door: false } },
+        midautumn: { locks: { table: false, lantern: false, scroll: false, door: false } },
+        christmas: { locks: { tree: false, feast: false, window: false, door: false } }
+      },
+      writings: [] // { id, festId, festName, text, matchedWords, dateStr }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          progress: {
+            cny: { locks: { ...DEFAULT_STATE.progress.cny.locks, ...(parsed.progress?.cny?.locks || {}) } },
+            midautumn: { locks: { ...DEFAULT_STATE.progress.midautumn.locks, ...(parsed.progress?.midautumn?.locks || {}) } },
+            christmas: { locks: { ...DEFAULT_STATE.progress.christmas.locks, ...(parsed.progress?.christmas?.locks || {}) } }
+          },
+          writings: Array.isArray(parsed.writings) ? parsed.writings : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Fallback silently in sandboxed iframes
+      }
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API FESTIVE BGM & SFX ENGINE
+    // =========================================================================
+    const SoundEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let timerId = null;
+      let stepIndex = 0;
+      let currentTheme = 'hub';
+      let userUnlocked = false;
+
+      const N = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77,
+        C6: 1046.50, D6: 1174.66, E6: 1318.51,
+        C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, D3: 146.83, E3: 164.81
+      };
+
+      // Melodies: [freq, bassFreq, beats]
+      const MELODIES = {
+        hub: {
+          tempoMs: 260,
+          wave: 'triangle',
+          notes: [
+            [N.C5, N.C3], [N.E5, 0], [N.G5, N.G3], [N.E5, 0],
+            [N.A5, N.F3], [N.G5, 0], [N.E5, N.C3], [0, 0],
+            [N.D5, N.G3], [N.F5, 0], [N.E5, N.C3], [N.D5, 0],
+            [N.C5, N.G3], [N.E5, 0], [N.C5, N.C3], [0, 0]
+          ]
+        },
+        cny: {
+          // Bright festive Chinese pentatonic celebration
+          tempoMs: 230,
+          wave: 'triangle',
+          percussion: 'woodblock',
+          notes: [
+            [N.G5, N.C3], [N.G5, 0], [N.E5, N.G3], [N.G5, 0],
+            [N.A5, N.C3], [N.C6, 0], [N.A5, N.G3], [N.G5, 0],
+            [N.E5, N.F3], [N.G5, 0], [N.E5, N.C3], [N.D5, 0],
+            [N.C5, N.G3], [N.D5, 0], [N.E5, N.C3], [N.G5, 0],
+            [N.A5, N.F3], [N.C6, 0], [N.D6, N.G3], [N.C6, 0],
+            [N.A5, N.C3], [N.G5, 0], [N.E5, N.G3], [0, 0],
+            [N.D5, N.G3], [N.E5, 0], [N.G5, N.C3], [N.E5, 0],
+            [N.D5, N.G3], [N.C5, 0], [N.C5, N.C3], [0, 0]
+          ]
+        },
+        midautumn: {
+          // Gentle dreamy pentatonic celesta lullaby
+          tempoMs: 360,
+          wave: 'sine',
+          notes: [
+            [N.G4, N.C3], [N.A4, 0], [N.C5, N.G3], [N.E5, 0],
+            [N.D5, N.F3], [N.C5, 0], [N.A4, N.C3], [0, 0],
+            [N.E5, N.A3], [N.D5, 0], [N.C5, N.G3], [N.A4, 0],
+            [N.G4, N.D3], [N.A4, 0], [N.G4, N.G3], [0, 0],
+            [N.C5, N.C3], [N.D5, 0], [N.E5, N.E3], [N.G5, 0],
+            [N.E5, N.F3], [N.D5, 0], [N.C5, N.C3], [0, 0],
+            [N.A4, N.F3], [N.C5, 0], [N.D5, N.G3], [N.E5, 0],
+            [N.C5, N.C3], [0, 0], [N.C5, N.C3], [0, 0]
+          ]
+        },
+        christmas: {
+          // Classic Jingle Bells cheerful music-box
+          tempoMs: 245,
+          wave: 'triangle',
+          percussion: 'sleigh',
+          notes: [
+            [N.E5, N.C3], [N.E5, 0], [N.E5, N.G3], [0, 0],
+            [N.E5, N.C3], [N.E5, 0], [N.E5, N.G3], [0, 0],
+            [N.E5, N.C3], [N.G5, 0], [N.C5, N.G3], [N.D5, 0],
+            [N.E5, N.C3], [0, 0], [0, N.G3], [0, 0],
+            [N.F5, N.F3], [N.F5, 0], [N.F5, N.C3], [N.F5, 0],
+            [N.F5, N.F3], [N.E5, 0], [N.E5, N.C3], [N.E5, 0],
+            [N.E5, N.G3], [N.D5, 0], [N.D5, N.D3], [N.E5, 0],
+            [N.D5, N.G3], [0, 0], [N.G5, N.G3], [0, 0],
+            [N.E5, N.C3], [N.E5, 0], [N.E5, N.G3], [0, 0],
+            [N.E5, N.C3], [N.E5, 0], [N.E5, N.G3], [0, 0],
+            [N.E5, N.C3], [N.G5, 0], [N.C5, N.G3], [N.D5, 0],
+            [N.E5, N.C3], [0, 0], [0, N.G3], [0, 0],
+            [N.F5, N.F3], [N.F5, 0], [N.F5, N.C3], [N.F5, 0],
+            [N.F5, N.F3], [N.E5, 0], [N.E5, N.C3], [N.E5, 0],
+            [N.G5, N.G3], [N.G5, 0], [N.F5, N.G3], [N.D5, 0],
+            [N.C5, N.C3], [0, 0], [0, 0], [0, 0]
+          ]
+        }
+      };
+
+      function ensureCtx() {
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = state.volume;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, durationSec, type = 'triangle', vol = 0.24, delay = 0) {
+        const c = ensureCtx();
+        if (!c || !masterGain || !freq) return;
+        try {
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.018);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.02);
+        } catch (e) {}
+      }
+
+      function playPercussion(kind) {
+        const c = ensureCtx();
+        if (!c || !masterGain) return;
+        try {
+          const now = c.currentTime;
+          if (kind === 'woodblock') {
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(860, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.05);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          } else if (kind === 'sleigh') {
+            // Soft high bell shimmer
+            [2637, 3520].forEach(f => {
+              const osc = c.createOscillator();
+              const g = c.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now);
+              g.gain.setValueAtTime(0.035, now);
+              g.gain.exponentialRampToValueAtTime(0.0005, now + 0.09);
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(now);
+              osc.stop(now + 0.1);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function tick() {
+        if (!state.musicEnabled) return;
+        const themeData = MELODIES[currentTheme] || MELODIES.hub;
+        const pair = themeData.notes[stepIndex % themeData.notes.length];
+        const [mel, bass] = pair;
+
+        if (mel) {
+          playTone(mel, (themeData.tempoMs / 1000) * 1.45, themeData.wave, 0.22);
+        }
+        if (bass) {
+          playTone(bass, (themeData.tempoMs / 1000) * 1.8, 'sine', 0.14);
+        }
+        if (themeData.percussion && stepIndex % 2 === 0) {
+          playPercussion(themeData.percussion);
+        }
+        stepIndex++;
+      }
+
+      function startLoop() {
+        stopLoop();
+        if (!state.musicEnabled || !userUnlocked) return;
+        const themeData = MELODIES[currentTheme] || MELODIES.hub;
+        tick();
+        timerId = setInterval(tick, themeData.tempoMs);
+      }
+
+      function stopLoop() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function unlockAndStart() {
+        userUnlocked = true;
+        ensureCtx();
+        if (state.musicEnabled && !timerId) {
+          startLoop();
+        }
+      }
+
+      function setTheme(theme) {
+        if (currentTheme !== theme) {
+          currentTheme = theme;
+          stepIndex = 0;
+          if (state.musicEnabled && userUnlocked) {
+            startLoop();
+          }
+        }
+      }
+
+      function setVolume(val) {
+        state.volume = Math.max(0, Math.min(1, val));
+        if (masterGain && ctx) {
+          try { masterGain.gain.setValueAtTime(state.volume, ctx.currentTime); } catch (e) {}
+        }
+      }
+
+      function playClick() {
+        if (!state.sfxEnabled) return;
+        playTone(680, 0.08, 'sine', 0.18);
+      }
+
+      function playCorrect() {
+        if (!state.sfxEnabled) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.25, i * 0.07));
+      }
+
+      function playWrong() {
+        if (!state.sfxEnabled) return;
+        playTone(300, 0.14, 'sawtooth', 0.12, 0);
+        playTone(230, 0.2, 'sawtooth', 0.12, 0.12);
+      }
+
+      function playUnlock() {
+        if (!state.sfxEnabled) return;
+        [587.33, 739.99, 880, 1174.66].forEach((f, i) => playTone(f, 0.28, 'sine', 0.28, i * 0.08));
+      }
+
+      function playVictory() {
+        if (!state.sfxEnabled) return;
+        [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.51].forEach((f, i) => playTone(f, 0.35, 'triangle', 0.28, i * 0.1));
+      }
+
+      return { unlockAndStart, setTheme, setVolume, startLoop, stopLoop, playClick, playCorrect, playWrong, playUnlock, playVictory };
+    })();
+
+    // Auto-unlock Web Audio on first gesture
+    window.addEventListener('pointerdown', () => SoundEngine.unlockAndStart(), { once: true });
+
+    // Cantonese / Traditional Chinese Speech Helper
+    function speakWord(text) {
+      SoundEngine.playClick();
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const preferred = voices.find(v => /zh[-_]HK/i.test(v.lang))
+          || voices.find(v => /zh[-_]TW/i.test(v.lang))
+          || voices.find(v => /^zh/i.test(v.lang));
+        if (preferred) u.voice = preferred;
+        u.lang = preferred ? preferred.lang : 'zh-HK';
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS: TOAST, CONFETTI, GARLANDS & AMBIENT PARTICLES
+    // =========================================================================
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'toast-pill';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 2800);
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('ambient-layer');
+      if (!layer) return;
+      const colors = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93', '#FF99C8'];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'fixed';
+        piece.style.left = (Math.random() * 100) + 'vw';
+        piece.style.top = '-14px';
+        piece.style.width = (8 + Math.random() * 8) + 'px';
+        piece.style.height = (8 + Math.random() * 10) + 'px';
+        piece.style.background = colors[i % colors.length];
+        piece.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
+        piece.style.zIndex = '95';
+        piece.style.pointerEvents = 'none';
+        piece.style.animation = `confettiFall ${1.8 + Math.random() * 1.6}s linear ${Math.random() * 0.4}s forwards`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3800);
+      }
+    }
+
+    function renderAmbientParticles(theme) {
+      const layer = document.getElementById('ambient-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'ambient-particle';
+        span.style.left = (4 + (i * 7) % 92) + '%';
+        const dur = 7 + (i % 5) * 2.2;
+        const delay = -(i * 1.3);
+
+        if (theme === 'cny') {
+          span.textContent = i % 3 === 0 ? '🌸' : (i % 3 === 1 ? '✨' : '🧧');
+          span.style.fontSize = (16 + (i % 3) * 5) + 'px';
+          span.style.animation = `fallDown ${dur}s linear ${delay}s infinite`;
+        } else if (theme === 'midautumn') {
+          span.textContent = i % 2 === 0 ? '🏮' : '⭐';
+          span.style.fontSize = (15 + (i % 3) * 5) + 'px';
+          span.style.animation = i % 2 === 0
+            ? `floatUp ${dur + 2}s linear ${delay}s infinite`
+            : `twinkleFloat ${3 + (i % 3)}s ease-in-out ${delay}s infinite`;
+          if (i % 2 !== 0) span.style.top = (8 + (i * 13) % 68) + '%';
+        } else if (theme === 'christmas') {
+          span.textContent = i % 3 === 0 ? '❄️' : (i % 3 === 1 ? '✨' : '❅');
+          span.style.fontSize = (15 + (i % 3) * 6) + 'px';
+          span.style.color = '#FFFFFF';
+          span.style.animation = `fallDown ${dur}s linear ${delay}s infinite`;
+        } else {
+          span.textContent = ['🌟', '🎈', '✨', '🎨'][i % 4];
+          span.style.fontSize = (16 + (i % 3) * 4) + 'px';
+          span.style.top = (10 + (i * 11) % 78) + '%';
+          span.style.animation = `twinkleFloat ${3.2 + (i % 3)}s ease-in-out ${delay}s infinite`;
+        }
+        layer.appendChild(span);
+      }
+    }
+
+    function renderGarland(theme) {
+      const strip = document.getElementById('garland-strip');
+      if (!strip) return;
+      if (theme === 'cny') {
+        strip.innerHTML = `
+          <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#FDE047" stroke-width="3.5"/>
+            ${[80,220,380,520,680,820,980,1120].map((x, idx) => `
+              <g transform="translate(${x}, 10)" class="anim-sway" style="animation-delay:${idx*0.2}s">
+                <rect x="-11" y="2" width="22" height="22" rx="9" fill="#DC2626" stroke="#FACC15" stroke-width="2"/>
+                <rect x="-6" y="0" width="12" height="4" fill="#FACC15"/>
+                <line x1="0" y1="24" x2="0" y2="33" stroke="#FACC15" stroke-width="2.5"/>
+              </g>
+            `).join('')}
+          </svg>`;
+      } else if (theme === 'midautumn') {
+        strip.innerHTML = `
+          <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0,6 Q200,22 400,8 T800,8 T1200,6" fill="none" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="6 4"/>
+            ${[100,260,440,600,760,940,1100].map((x, i) => `
+              <g transform="translate(${x}, 10)">
+                ${i % 2 === 0
+                  ? `<circle cx="0" cy="14" r="11" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/>
+                     <circle cx="0" cy="14" r="15" fill="#FBBF24" opacity="0.22"/>`
+                  : `<polygon points="0,3 4,11 12,11 5,16 8,24 0,19 -8,24 -5,16 -12,11 -4,11" fill="#FEF08A"/>`
+                }
+              </g>
+            `).join('')}
+          </svg>`;
+      } else if (theme === 'christmas') {
+        const bulbColors = ['#EF4444', '#FBBF24', '#10B981', '#38BDF8', '#EC4899'];
+        strip.innerHTML = `
+          <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#065F46" stroke-width="4.5"/>
+            ${Array.from({length: 16}, (_, i) => {
+              const x = 40 + i * 74;
+              const col = bulbColors[i % bulbColors.length];
+              return `<g transform="translate(${x}, 10)">
+                <rect x="-3" y="0" width="6" height="5" fill="#1F2937"/>
+                <ellipse cx="0" cy="12" rx="6.5" ry="9" fill="${col}"/>
+                <ellipse cx="-2" cy="9" rx="2" ry="3" fill="#FFFFFF" opacity="0.65"/>
+              </g>`;
+            }).join('')}
+          </svg>`;
+      } else {
+        const flags = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#A855F7', '#FF7EB6'];
+        strip.innerHTML = `
+          <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-full">
+            <line x1="0" y1="4" x2="1200" y2="4" stroke="#F97316" stroke-width="3"/>
+            ${Array.from({length: 20}, (_, i) => {
+              const x = i * 60;
+              return `<polygon points="${x+4},4 ${x+56},4 ${x+30},34" fill="${flags[i % flags.length]}" stroke="#ffffff" stroke-width="1.5"/>`;
+            }).join('')}
+          </svg>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. KAWAII MASCOTS SVG ARTWORK
+    // =========================================================================
+    function getMascotSVG(festId, size = 92) {
+      if (festId === 'cny') {
+        return `
+          <svg viewBox="0 0 120 120" width="${size}" height="${size}" class="anim-bounce drop-shadow-md">
+            <!-- Lion ears -->
+            <circle cx="28" cy="36" r="14" fill="#DC2626" stroke="#FBBF24" stroke-width="3"/>
+            <circle cx="92" cy="36" r="14" fill="#DC2626" stroke="#FBBF24" stroke-width="3"/>
+            <!-- Fluffy mane -->
+            <circle cx="60" cy="60" r="40" fill="#EF4444" stroke="#FDE047" stroke-width="4"/>
+            <circle cx="32" cy="26" r="8" fill="#FEF08A"/>
+            <circle cx="60" cy="18" r="10" fill="#FEF08A"/>
+            <circle cx="88" cy="26" r="8" fill="#FEF08A"/>
+            <!-- Cute face -->
+            <ellipse cx="60" cy="64" rx="29" ry="25" fill="#FFFBEB"/>
+            <!-- Eyes -->
+            <circle cx="48" cy="59" r="5" fill="#1F2937"/>
+            <circle cx="46.5" cy="57.2" r="2" fill="#FFFFFF"/>
+            <circle cx="72" cy="59" r="5" fill="#1F2937"/>
+            <circle cx="70.5" cy="57.2" r="2" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="39" cy="67" rx="5.5" ry="3.2" fill="#FDA4AF"/>
+            <ellipse cx="81" cy="67" rx="5.5" ry="3.2" fill="#FDA4AF"/>
+            <!-- Nose & smile -->
+            <ellipse cx="60" cy="65" rx="5" ry="3.5" fill="#F59E0B"/>
+            <path d="M53,72 Q60,78 67,72" fill="none" stroke="#78350F" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Red Packet in paw -->
+            <rect x="78" y="76" width="24" height="30" rx="4" fill="#DC2626" stroke="#FDE047" stroke-width="2.5" transform="rotate(10 90 91)"/>
+            <circle cx="90" cy="91" r="5" fill="#FACC15"/>
+          </svg>`;
+      }
+      if (festId === 'midautumn') {
+        return `
+          <svg viewBox="0 0 120 120" width="${size}" height="${size}" class="anim-bounce drop-shadow-md">
+            <!-- Rabbit ears -->
+            <ellipse cx="43" cy="28" rx="11" ry="24" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="3" transform="rotate(-10 43 28)"/>
+            <ellipse cx="43" cy="29" rx="5.5" ry="15" fill="#FBCFE8" transform="rotate(-10 43 29)"/>
+            <ellipse cx="77" cy="28" rx="11" ry="24" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="3" transform="rotate(10 77 28)"/>
+            <ellipse cx="77" cy="29" rx="5.5" ry="15" fill="#FBCFE8" transform="rotate(10 77 29)"/>
+            <!-- Moon hairpin -->
+            <circle cx="80" cy="43" r="6" fill="#FBBF24"/>
+            <!-- Head -->
+            <ellipse cx="60" cy="66" rx="33" ry="29" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="3"/>
+            <!-- Eyes -->
+            <circle cx="47" cy="63" r="5" fill="#312E81"/>
+            <circle cx="45.5" cy="61.2" r="2" fill="#FFFFFF"/>
+            <circle cx="73" cy="63" r="5" fill="#312E81"/>
+            <circle cx="71.5" cy="61.2" r="2" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="37" cy="71" rx="6" ry="3.5" fill="#F9A8D4"/>
+            <ellipse cx="83" cy="71" rx="6" ry="3.5" fill="#F9A8D4"/>
+            <!-- Mouth -->
+            <path d="M54,73 Q60,79 66,73" fill="none" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Mini glowing lantern -->
+            <line x1="94" y1="68" x2="94" y2="80" stroke="#F59E0B" stroke-width="2.5"/>
+            <circle cx="94" cy="91" r="12" fill="#FBBF24" stroke="#FEF08A" stroke-width="2.5"/>
+            <circle cx="94" cy="91" r="16" fill="#FDE047" opacity="0.25"/>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 120 120" width="${size}" height="${size}" class="anim-bounce drop-shadow-md">
+          <!-- Antlers -->
+          <path d="M38,40 L26,18 M26,27 L18,24 M32,29 L38,21" stroke="#92400E" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M82,40 L94,18 M94,27 L102,24 M88,29 L82,21" stroke="#92400E" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- Santa Hat -->
+          <path d="M36,42 Q60,10 86,42 Z" fill="#E11D48"/>
+          <rect x="33" y="38" width="54" height="11" rx="6" fill="#FFFFFF"/>
+          <circle cx="62" cy="18" r="7" fill="#FFFFFF"/>
+          <!-- Reindeer Face -->
+          <ellipse cx="60" cy="68" rx="32" ry="27" fill="#D97706"/>
+          <ellipse cx="60" cy="75" rx="22" ry="17" fill="#FDE68A"/>
+          <!-- Eyes -->
+          <circle cx="47" cy="63" r="4.8" fill="#1F2937"/>
+          <circle cx="45.6" cy="61.3" r="1.8" fill="#FFFFFF"/>
+          <circle cx="73" cy="63" r="4.8" fill="#1F2937"/>
+          <circle cx="71.6" cy="61.3" r="1.8" fill="#FFFFFF"/>
+          <!-- Shiny Red Nose -->
+          <circle cx="60" cy="71" r="7" fill="#EF4444"/>
+          <circle cx="57.8" cy="68.8" r="2.2" fill="#FCA5A5"/>
+          <!-- Smile & Blush -->
+          <ellipse cx="38" cy="71" rx="5.5" ry="3.2" fill="#FDA4AF"/>
+          <ellipse cx="82" cy="71" rx="5.5" ry="3.2" fill="#FDA4AF"/>
+          <path d="M53,82 Q60,88 67,82" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Scarf -->
+          <rect x="36" y="92" width="48" height="11" rx="5" fill="#10B981"/>
+          <circle cx="60" cy="100" r="5" fill="#FBBF24"/>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE SVG ESCAPE ROOM SCENES (Transforms as locks are solved!)
+    // =========================================================================
+    function getRoomStageSVG(festId) {
+      const locks = state.progress[festId].locks;
+      const keysReady = Object.keys(locks).filter(k => k !== 'door' && locks[k]).length === 3;
+
+      if (festId === 'cny') {
+        return `
+        <svg viewBox="0 0 960 520" class="w-full h-auto block select-none rounded-2xl border-4 border-amber-400 shadow-inner bg-amber-50">
+          <defs>
+            <linearGradient id="cnyWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF1DC"/><stop offset="100%" stop-color="#FFE0B2"/>
+            </linearGradient>
+            <linearGradient id="cnyFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F6C28B"/><stop offset="100%" stop-color="#E59A54"/>
+            </linearGradient>
+            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#4338CA"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Room Backdrop -->
+          <rect x="0" y="0" width="960" height="365" fill="url(#cnyWall)"/>
+          <rect x="0" y="365" width="960" height="155" fill="url(#cnyFloor)"/>
+          <line x1="0" y1="365" x2="960" y2="365" stroke="#B45309" stroke-width="4"/>
+
+          <!-- Window with Sky & Fireworks (Transforms on Lock 3!) -->
+          <g transform="translate(65, 58)">
+            <rect x="0" y="0" width="215" height="165" rx="16" fill="url(#nightSky)" stroke="#991B1B" stroke-width="7"/>
+            <line x1="107" y1="0" x2="107" y2="165" stroke="#991B1B" stroke-width="5"/>
+            <line x1="0" y1="82" x2="215" y2="82" stroke="#991B1B" stroke-width="5"/>
+            ${locks.feast ? `
+              <!-- Colorful Fireworks & Parade Glow -->
+              <circle cx="52" cy="46" r="24" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="4 6"/>
+              <circle cx="52" cy="46" r="12" fill="none" stroke="#FB7185" stroke-width="3" stroke-dasharray="3 5"/>
+              <circle cx="162" cy="44" r="26" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 6"/>
+              <circle cx="162" cy="44" r="14" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="3 5"/>
+              <circle cx="110" cy="122" r="18" fill="none" stroke="#A7F3D0" stroke-width="3" stroke-dasharray="3 5"/>
+              <text x="107" y="154" text-anchor="middle" fill="#FEF08A" font-size="14" font-weight="800">🎆 煙火盛放中！</text>
+            ` : `
+              <circle cx="48" cy="40" r="3" fill="#E0E7FF"/>
+              <circle cx="170" cy="52" r="2.5" fill="#E0E7FF"/>
+              <text x="107" y="148" text-anchor="middle" fill="#C7D2FE" font-size="13" font-weight="700">等待年宵煙火…</text>
+            `}
+          </g>
+
+          <!-- Decorative Easter Egg: Peach Blossom & 四季桔 -->
+          <g class="svg-hotspot" onclick="triggerEasterEgg('cny-orange')" transform="translate(830, 275)">
+            <ellipse cx="42" cy="88" rx="34" ry="11" fill="#92400E" opacity="0.25"/>
+            <path d="M18,52 L66,52 L58,86 L26,86 Z" fill="#DC2626" stroke="#FACC15" stroke-width="3"/>
+            <circle cx="42" cy="30" r="28" fill="#16A34A"/>
+            <circle cx="28" cy="24" r="8" fill="#F97316"/>
+            <circle cx="54" cy="22" r="8" fill="#F97316"/>
+            <circle cx="42" cy="36" r="8" fill="#FB923C"/>
+            <text x="42" y="106" text-anchor="middle" fill="#9A3412" font-size="13" font-weight="800">🍊 四季桔</text>
+          </g>
+
+          <!-- LOCK 4: Grand Red Mansion Door (Center) -->
+          <g class="svg-hotspot" onclick="openPuzzle('cny', 'door')" transform="translate(365, 68)">
+            <!-- Door Frame -->
+            <rect x="-18" y="-12" width="266" height="310" rx="18" fill="#7F1D1D" stroke="#F59E0B" stroke-width="5"/>
+            ${locks.clean ? `
+              <!-- Spring Couplets (春聯) appear after Lock 1! -->
+              <rect x="-56" y="34" width="32" height="190" rx="6" fill="#EF4444" stroke="#FDE047" stroke-width="2.5"/>
+              <text x="-40" y="75" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">新</text>
+              <text x="-40" y="112" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">春</text>
+              <text x="-40" y="149" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">大</text>
+              <text x="-40" y="186" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">吉</text>
+
+              <rect x="254" y="34" width="32" height="190" rx="6" fill="#EF4444" stroke="#FDE047" stroke-width="2.5"/>
+              <text x="270" y="75" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">萬</text>
+              <text x="270" y="112" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">事</text>
+              <text x="270" y="149" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">如</text>
+              <text x="270" y="186" text-anchor="middle" fill="#FEF08A" font-size="18" font-weight="900">意</text>
+
+              <rect x="40" y="-44" width="150" height="34" rx="8" fill="#EF4444" stroke="#FDE047" stroke-width="2.5"/>
+              <text x="115" y="-21" text-anchor="middle" fill="#FEF08A" font-size="17" font-weight="900">喜氣洋洋</text>
+            ` : ''}
+
+            ${locks.door ? `
+              <!-- Open Door revealing bright golden parade sky! -->
+              <rect x="0" y="0" width="230" height="296" rx="10" fill="#FEF08A"/>
+              <text x="115" y="128" text-anchor="middle" fill="#B91C1C" font-size="26" font-weight="900">🎊 已逃脫！</text>
+              <text x="115" y="164" text-anchor="middle" fill="#9A3412" font-size="15" font-weight="800">花車巡遊正等你！</text>
+            ` : `
+              <!-- Closed Red Doors -->
+              <rect x="0" y="0" width="113" height="296" rx="6" fill="#B91C1C" stroke="#FBBF24" stroke-width="3"/>
+              <rect x="117" y="0" width="113" height="296" rx="6" fill="#B91C1C" stroke="#FBBF24" stroke-width="3"/>
+              <!-- Diamond Fu Sign -->
+              <polygon points="115,64 150,99 115,134 80,99" fill="#EF4444" stroke="#FDE047" stroke-width="3"/>
+              <text x="115" y="107" text-anchor="middle" fill="#FEF08A" font-size="24" font-weight="900">福</text>
+              <!-- Door Rings -->
+              <circle cx="96" cy="175" r="10" fill="#FBBF24"/>
+              <circle cx="134" cy="175" r="10" fill="#FBBF24"/>
+            `}
+
+            <!-- Lock 4 Badge -->
+            <g transform="translate(115, 250)">
+              <rect x="-78" y="-18" width="156" height="36" rx="18" fill="${locks.door ? '#10B981' : (keysReady ? '#F59E0B' : '#374151')}" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">
+                ${locks.door ? '✅ 大門已開' : (keysReady ? '✨ 終極寫作門' : '🔒 需集齊3把鑰匙')}
+              </text>
+            </g>
+          </g>
+
+          <!-- LOCK 1: Broom & Cleaning Station (Left Floor) -->
+          <g class="svg-hotspot" onclick="openPuzzle('cny', 'clean')" transform="translate(72, 278)">
+            ${!locks.clean ? `
+              <!-- Dusty spots before cleaning -->
+              <ellipse cx="75" cy="142" rx="45" ry="12" fill="#A16207" opacity="0.28"/>
+              <ellipse cx="138" cy="160" rx="28" ry="8" fill="#A16207" opacity="0.25"/>
+            ` : `
+              <!-- Sparkles after cleaning! -->
+              <text x="45" y="128" font-size="22">✨</text>
+              <text x="118" y="148" font-size="20">✨</text>
+            `}
+            <!-- Cute Smiling Broom -->
+            <line x1="65" y1="0" x2="45" y2="95" stroke="#B45309" stroke-width="10" stroke-linecap="round"/>
+            <path d="M22,92 L68,100 L76,144 L8,136 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+            <circle cx="38" cy="116" r="3" fill="#451A03"/><circle cx="52" cy="118" r="3" fill="#451A03"/>
+            <path d="M40,124 Q45,129 50,125" fill="none" stroke="#451A03" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Badge 1 -->
+            <g transform="translate(65, 170)">
+              ${!locks.clean ? '<circle cx="-55" cy="0" r="14" fill="#EF4444" class="hotspot-pulse"/>' : ''}
+              <rect x="-72" y="-16" width="144" height="32" rx="16" fill="${locks.clean ? '#10B981' : '#EF4444'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.clean ? '✅ ① 煥然一新' : '① 大掃除機關'}
+              </text>
+            </g>
+          </g>
+
+          <!-- LOCK 2: Red Packet & Greeting Screen (Right Wall) -->
+          <g class="svg-hotspot" onclick="openPuzzle('cny', 'greet')" transform="translate(692, 66)">
+            <rect x="0" y="0" width="196" height="156" rx="16" fill="#FEE2E2" stroke="#DC2626" stroke-width="5"/>
+            <!-- Cute Red Packet + Gold Ingot -->
+            <rect x="34" y="24" width="54" height="72" rx="8" fill="#DC2626" stroke="#FACC15" stroke-width="3"/>
+            <circle cx="61" cy="58" r="12" fill="#FACC15"/>
+            <text x="61" y="63" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="900">福</text>
+            <!-- Gold Ingot -->
+            <path d="M108,74 Q138,100 168,74 L160,96 Q138,108 116,96 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+            <ellipse cx="138" cy="70" rx="16" ry="9" fill="#FEF08A" stroke="#D97706" stroke-width="2"/>
+            ${locks.greet ? '<text x="158" y="34" font-size="22">✨</text>' : ''}
+            <g transform="translate(98, 134)">
+              ${!locks.greet ? '<circle cx="-55" cy="0" r="14" fill="#F97316" class="hotspot-pulse"/>' : ''}
+              <rect x="-76" y="-16" width="152" height="32" rx="16" fill="${locks.greet ? '#10B981' : '#F97316'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.greet ? '✅ ② 祝賀滿滿' : '② 拜年祝賀鎖'}
+              </text>
+            </g>
+          </g>
+
+          <!-- LOCK 3: Reunion Candy Box Table (Center-Right Floor) -->
+          <g class="svg-hotspot" onclick="openPuzzle('cny', 'feast')" transform="translate(618, 305)">
+            <ellipse cx="95" cy="140" rx="86" ry="18" fill="#9A3412" opacity="0.25"/>
+            <!-- Round Table -->
+            <rect x="85" y="75" width="20" height="65" fill="#9A3412"/>
+            <ellipse cx="95" cy="72" rx="92" ry="26" fill="#B45309" stroke="#FDE047" stroke-width="3"/>
+            <!-- Candy Box (全盒) -->
+            <ellipse cx="95" cy="60" rx="52" ry="18" fill="#EF4444" stroke="#FACC15" stroke-width="3"/>
+            ${locks.feast ? `
+              <!-- 年糕 / 湯圓 / 糖果 glowing -->
+              <circle cx="72" cy="56" r="9" fill="#FDE047"/>
+              <circle cx="95" cy="54" r="9" fill="#FFFFFF"/>
+              <circle cx="118" cy="56" r="9" fill="#FB923C"/>
+            ` : `
+              <ellipse cx="95" cy="54" rx="48" ry="14" fill="#DC2626" stroke="#FDE047" stroke-width="2"/>
+              <text x="95" y="59" text-anchor="middle" fill="#FEF08A" font-size="13" font-weight="900">全盒</text>
+            `}
+            <g transform="translate(95, 118)">
+              ${!locks.feast ? '<circle cx="-55" cy="0" r="14" fill="#EC4899" class="hotspot-pulse"/>' : ''}
+              <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.feast ? '#10B981' : '#EC4899'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.feast ? '✅ ③ 年宵煙火開' : '③ 年宵全盒鎖'}
+              </text>
+            </g>
+          </g>
+
+          <!-- Decorative Easter Egg: Cute Lion Head (Bottom Center-Left) -->
+          <g class="svg-hotspot" onclick="triggerEasterEgg('cny-lion')" transform="translate(222, 358)">
+            <ellipse cx="42" cy="76" rx="28" ry="8" fill="#7C2D12" opacity="0.22"/>
+            <circle cx="18" cy="20" r="11" fill="#DC2626" stroke="#FDE047" stroke-width="2.5"/>
+            <circle cx="66" cy="20" r="11" fill="#DC2626" stroke="#FDE047" stroke-width="2.5"/>
+            <circle cx="42" cy="42" r="31" fill="#EF4444" stroke="#FDE047" stroke-width="3.5"/>
+            <circle cx="42" cy="12" r="8" fill="#FDE047"/>
+            <ellipse cx="42" cy="46" rx="22" ry="17" fill="#FFFBEB"/>
+            <circle cx="33" cy="41" r="3.6" fill="#1F2937"/><circle cx="51" cy="41" r="3.6" fill="#1F2937"/>
+            <circle cx="32" cy="39.8" r="1.2" fill="#FFFFFF"/><circle cx="50" cy="39.8" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="42" cy="46" rx="4.2" ry="2.8" fill="#F59E0B"/>
+            <ellipse cx="26" cy="48" rx="4" ry="2.2" fill="#FDA4AF"/><ellipse cx="58" cy="48" rx="4" ry="2.2" fill="#FDA4AF"/>
+            <path d="M35,52 Q42,57 49,52" fill="none" stroke="#991B1B" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="42" y="92" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="800">🦁 醒獅頭</text>
+          </g>
+        </svg>`;
+      }
+
+      if (festId === 'midautumn') {
+        return `
+        <svg viewBox="0 0 960 520" class="w-full h-auto block select-none rounded-2xl border-4 border-amber-300 shadow-inner">
+          <defs>
+            <linearGradient id="midSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E1B4B"/><stop offset="65%" stop-color="#3730A3"/><stop offset="100%" stop-color="#4C1D95"/>
+            </linearGradient>
+            <linearGradient id="pondGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.55"/><stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Starry Night Sky -->
+          <rect x="0" y="0" width="960" height="350" fill="url(#midSky)"/>
+          ${[60,140,240,340,560,720,860].map((x,i) => `<circle cx="${x}" cy="${35 + (i%3)*26}" r="2.6" fill="#FEF08A"/>`).join('')}
+
+          <!-- Giant Moon (Top Center-Right, clears clouds on Lock 3!) -->
+          <g class="svg-hotspot" onclick="openPuzzle('midautumn', 'scroll')" transform="translate(650, 32)">
+            <circle cx="100" cy="78" r="64" fill="#FDE047" opacity="${locks.scroll ? '0.28' : '0.1'}"/>
+            <circle cx="100" cy="78" r="48" fill="${locks.scroll ? '#FEF08A' : '#CBD5E1'}" stroke="#FBBF24" stroke-width="3"/>
+            <!-- Cute Rabbit Silhouette on Moon -->
+            <ellipse cx="98" cy="83" rx="14" ry="11" fill="#F59E0B" opacity="0.35"/>
+            <ellipse cx="92" cy="66" rx="4" ry="11" fill="#F59E0B" opacity="0.35"/>
+            <ellipse cx="102" cy="66" rx="4" ry="11" fill="#F59E0B" opacity="0.35"/>
+            ${!locks.scroll ? `
+              <!-- Grey Clouds covering moon until Lock 3 is solved -->
+              <ellipse cx="70" cy="84" rx="46" ry="22" fill="#94A3B8"/>
+              <ellipse cx="122" cy="92" rx="48" ry="24" fill="#64748B"/>
+            ` : `
+              <text x="100" y="142" text-anchor="middle" fill="#FEF08A" font-size="14" font-weight="900">🌕 又圓又亮！</text>
+            `}
+            <g transform="translate(100, 162)">
+              ${!locks.scroll ? '<circle cx="-55" cy="0" r="14" fill="#8B5CF6" class="hotspot-pulse"/>' : ''}
+              <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.scroll ? '#10B981' : '#7C3AED'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.scroll ? '✅ ③ 滿月團圓' : '③ 撥雲見月鎖'}
+              </text>
+            </g>
+          </g>
+
+          <!-- Garden Lawn & Lotus Pond -->
+          <rect x="0" y="340" width="960" height="180" fill="#15803D"/>
+          <ellipse cx="720" cy="450" rx="235" ry="62" fill="url(#pondGrad)" stroke="#7DD3FC" stroke-width="3"/>
+          <!-- Decorative Easter Egg: Lotus Lantern on Pond -->
+          <g class="svg-hotspot" onclick="triggerEasterEgg('mid-lotus')" transform="translate(765, 412)">
+            <ellipse cx="32" cy="36" rx="28" ry="9" fill="#16A34A"/>
+            <path d="M12,32 Q32,4 52,32 Z" fill="#F472B6" stroke="#FDF2F8" stroke-width="2"/>
+            <circle cx="32" cy="24" r="6" fill="#FEF08A"/>
+            <text x="32" y="58" text-anchor="middle" fill="#E0F2FE" font-size="13" font-weight="800">🪷 荷花燈</text>
+          </g>
+
+          <!-- LOCK 2: Chinese Lantern Pavilion (Left) -->
+          <g class="svg-hotspot" onclick="openPuzzle('midautumn', 'lantern')" transform="translate(46, 86)">
+            <path d="M0,74 L125,8 L250,74 Z" fill="#991B1B" stroke="#FBBF24" stroke-width="4"/>
+            <rect x="30" y="74" width="14" height="182" fill="#B91C1C"/>
+            <rect x="206" y="74" width="14" height="182" fill="#B91C1C"/>
+            <!-- Hanging Lanterns (Glow warm gold when Lock 2 solved!) -->
+            <g transform="translate(76, 88)">
+              <circle cx="0" cy="26" r="22" fill="${locks.lantern ? '#FBBF24' : '#64748B'}" stroke="#FEF08A" stroke-width="2.5"/>
+              ${locks.lantern ? '<circle cx="0" cy="26" r="30" fill="#FDE047" opacity="0.28"/>' : ''}
+              <circle cx="-6" cy="24" r="2.5" fill="#451A03"/><circle cx="6" cy="24" r="2.5" fill="#451A03"/>
+              <path d="M-5,31 Q0,35 5,31" fill="none" stroke="#451A03" stroke-width="2"/>
+            </g>
+            <g transform="translate(174, 88)">
+              <circle cx="0" cy="26" r="22" fill="${locks.lantern ? '#FB7185' : '#64748B'}" stroke="#FEF08A" stroke-width="2.5"/>
+              ${locks.lantern ? '<circle cx="0" cy="26" r="30" fill="#FDA4AF" opacity="0.28"/>' : ''}
+              <ellipse cx="-10" cy="4" rx="5" ry="11" fill="${locks.lantern ? '#FB7185' : '#64748B'}"/>
+              <ellipse cx="10" cy="4" rx="5" ry="11" fill="${locks.lantern ? '#FB7185' : '#64748B'}"/>
+            </g>
+            <g transform="translate(125, 212)">
+              ${!locks.lantern ? '<circle cx="-55" cy="0" r="14" fill="#F59E0B" class="hotspot-pulse"/>' : ''}
+              <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.lantern ? '#10B981' : '#F59E0B'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.lantern ? '✅ ② 綵燈大放光明' : '② 點亮花燈鎖'}
+              </text>
+            </g>
+          </g>
+
+          <!-- LOCK 4: Moon Arch Gate (Center) -->
+          <g class="svg-hotspot" onclick="openPuzzle('midautumn', 'door')" transform="translate(358, 128)">
+            <path d="M0,220 A118,125 0 0,1 236,220 L212,220 A94,100 0 0,0 24,220 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="4"/>
+            ${locks.door ? `
+              <circle cx="118" cy="145" r="82" fill="#FEF08A" opacity="0.92"/>
+              <text x="118" y="134" text-anchor="middle" fill="#5B21B6" font-size="24" font-weight="900">🏮 逃脫成功！</text>
+              <text x="118" y="164" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">人月兩團圓！</text>
+            ` : `
+              <circle cx="118" cy="145" r="82" fill="#312E81" stroke="#FBBF24" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="118" y="138" text-anchor="middle" fill="#FEF08A" font-size="28">🌕</text>
+            `}
+            <g transform="translate(118, 226)">
+              <rect x="-80" y="-17" width="160" height="34" rx="17" fill="${locks.door ? '#10B981' : (keysReady ? '#F59E0B' : '#4B5563')}" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.door ? '✅ 月亮門已開' : (keysReady ? '✨ 終極寫作月門' : '🔒 需集齊3個令牌')}
+              </text>
+            </g>
+          </g>
+
+          <!-- LOCK 1: Stone Tea & Mooncake Table (Bottom Left) -->
+          <g class="svg-hotspot" onclick="openPuzzle('midautumn', 'table')" transform="translate(120, 355)">
+            <ellipse cx="95" cy="64" rx="88" ry="26" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="75" y="72" width="40" height="44" fill="#CBD5E1"/>
+            ${locks.table ? `
+              <!-- Mooncake, Pomelo, Starfruit, Taro appear! -->
+              <circle cx="60" cy="54" r="14" fill="#D97706" stroke="#FEF08A" stroke-width="2"/>
+              <circle cx="98" cy="50" r="15" fill="#A3E635" stroke="#4D7C0F" stroke-width="2"/>
+              <polygon points="134,42 139,52 148,53 140,60 142,68 134,63 126,68 128,60 120,53 129,52" fill="#FACC15"/>
+            ` : `
+              <text x="95" y="60" text-anchor="middle" fill="#64748B" font-size="14" font-weight="800">空石桌 🍽️</text>
+            `}
+            <g transform="translate(95, 118)">
+              ${!locks.table ? '<circle cx="-55" cy="0" r="14" fill="#EC4899" class="hotspot-pulse"/>' : ''}
+              <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.table ? '#10B981' : '#EC4899'}" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+                ${locks.table ? '✅ ① 美食滿桌' : '① 美食燈謎鎖'}
+              </text>
+            </g>
+          </g>
+
+          <!-- Wooden Lantern Bridge over Pond Edge (echoing booklet p.22) -->
+          <g transform="translate(465, 376)">
+            <path d="M0,48 Q70,4 140,48" fill="none" stroke="#92400E" stroke-width="14" stroke-linecap="round"/>
+            <path d="M0,48 Q70,4 140,48" fill="none" stroke="#D97706" stroke-width="9" stroke-linecap="round"/>
+            <path d="M6,34 Q70,-8 134,34" fill="none" stroke="#B45309" stroke-width="4"/>
+            <line x1="25" y1="26" x2="25" y2="38" stroke="#78350F" stroke-width="3"/>
+            <line x1="70" y1="13" x2="70" y2="25" stroke="#78350F" stroke-width="3"/>
+            <line x1="115" y1="26" x2="115" y2="38" stroke="#78350F" stroke-width="3"/>
+            <circle cx="25" cy="36" r="7" fill="#EF4444" stroke="#FDE047" stroke-width="1.5"/>
+            <circle cx="70" cy="23" r="7" fill="#EF4444" stroke="#FDE047" stroke-width="1.5"/>
+            <circle cx="115" cy="36" r="7" fill="#EF4444" stroke="#FDE047" stroke-width="1.5"/>
+          </g>
+
+          <!-- Decorative Easter Egg: Cute Jade Rabbit on Grass Bank -->
+          <g class="svg-hotspot" onclick="triggerEasterEgg('mid-rabbit')" transform="translate(362, 376)">
+            <ellipse cx="32" cy="64" rx="22" ry="7" fill="#14532D" opacity="0.28"/>
+            <ellipse cx="32" cy="48" rx="18" ry="15" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2"/>
+            <circle cx="32" cy="30" r="14" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2"/>
+            <ellipse cx="26" cy="12" rx="4.5" ry="12" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="1.5"/>
+            <ellipse cx="26" cy="13" rx="2" ry="7" fill="#FBCFE8"/>
+            <ellipse cx="38" cy="12" rx="4.5" ry="12" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="1.5"/>
+            <ellipse cx="38" cy="13" rx="2" ry="7" fill="#FBCFE8"/>
+            <circle cx="27" cy="29" r="2.2" fill="#312E81"/><circle cx="37" cy="29" r="2.2" fill="#312E81"/>
+            <ellipse cx="22" cy="33" rx="3" ry="1.8" fill="#F9A8D4"/><ellipse cx="42" cy="33" rx="3" ry="1.8" fill="#F9A8D4"/>
+            <text x="32" y="84" text-anchor="middle" fill="#FEF08A" font-size="13" font-weight="800">🐰 嫦娥玉兔</text>
+          </g>
+        </svg>`;
+      }
+
+      // CHRISTMAS COTTAGE
+      return `
+      <svg viewBox="0 0 960 520" class="w-full h-auto block select-none rounded-2xl border-4 border-emerald-400 shadow-inner">
+        <defs>
+          <linearGradient id="xmasWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF1F2"/><stop offset="100%" stop-color="#FFE4E6"/>
+          </linearGradient>
+          <linearGradient id="xmasFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Cozy Cabin Interior -->
+        <rect x="0" y="0" width="960" height="365" fill="url(#xmasWall)"/>
+        <rect x="0" y="365" width="960" height="155" fill="url(#xmasFloor)"/>
+        <line x1="0" y1="365" x2="960" y2="365" stroke="#B45309" stroke-width="4"/>
+
+        <!-- LOCK 3: Frosted Window with HK City Skyline Lights -->
+        <g class="svg-hotspot" onclick="openPuzzle('christmas', 'window')" transform="translate(56, 48)">
+          <rect x="0" y="0" width="235" height="175" rx="16" fill="#0F172A" stroke="#059669" stroke-width="7"/>
+          <!-- Skyline buildings -->
+          <rect x="18" y="78" width="38" height="90" fill="#1E293B"/>
+          <rect x="64" y="46" width="46" height="122" fill="#334155"/>
+          <rect x="120" y="64" width="42" height="104" fill="#1E293B"/>
+          <rect x="170" y="54" width="46" height="114" fill="#334155"/>
+          ${locks.window ? `
+            <!-- Colorful HK Christmas Light Displays! -->
+            ${[28,42,74,90,102,130,148,180,198].map((bx, i) => `
+              <circle cx="${bx}" cy="${70 + (i%4)*18}" r="4.5" fill="${['#EF4444','#FBBF24','#10B981','#38BDF8','#EC4899'][i%5]}"/>
+              <circle cx="${bx}" cy="${110 + (i%3)*16}" r="4.5" fill="${['#38BDF8','#EC4899','#FBBF24','#10B981','#EF4444'][i%5]}"/>
+            `).join('')}
+            <text x="117" y="28" text-anchor="middle" fill="#FEF08A" font-size="14" font-weight="900">✨ 五彩繽紛聖誕燈飾！</text>
+          ` : `
+            <text x="117" y="32" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="800">高樓大廈尚未開燈…</text>
+          `}
+          <g transform="translate(117, 198)">
+            ${!locks.window ? '<circle cx="-55" cy="0" r="14" fill="#0284C7" class="hotspot-pulse"/>' : ''}
+            <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.window ? '#10B981' : '#0284C7'}" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+              ${locks.window ? '✅ ③ 燈飾亮晶晶' : '③ 點亮燈飾窗'}
+            </text>
+          </g>
+        </g>
+
+        <!-- LOCK 4: Candy Cane Cottage Door (Center) -->
+        <g class="svg-hotspot" onclick="openPuzzle('christmas', 'door')" transform="translate(366, 68)">
+          <rect x="-10" y="-10" width="248" height="308" rx="22" fill="#047857" stroke="#EF4444" stroke-width="6"/>
+          ${locks.door ? `
+            <rect x="0" y="0" width="228" height="294" rx="14" fill="#DBEAFE"/>
+            <text x="114" y="122" text-anchor="middle" fill="#E11D48" font-size="25" font-weight="900">🎅 逃脫成功！</text>
+            <text x="114" y="156" text-anchor="middle" fill="#065F46" font-size="15" font-weight="800">聖誕快樂！雪橇出發啦！</text>
+          ` : `
+            <rect x="0" y="0" width="228" height="294" rx="14" fill="#E11D48" stroke="#FFFFFF" stroke-width="4"/>
+            <!-- Wreath -->
+            <circle cx="114" cy="110" r="40" fill="none" stroke="#10B981" stroke-width="18"/>
+            <circle cx="94" cy="86" r="5" fill="#FBBF24"/><circle cx="134" cy="88" r="5" fill="#EF4444"/><circle cx="114" cy="144" r="7" fill="#EF4444"/>
+            <circle cx="185" cy="165" r="10" fill="#FBBF24"/>
+          `}
+          <g transform="translate(114, 248)">
+            <rect x="-80" y="-18" width="160" height="36" rx="18" fill="${locks.door ? '#10B981' : (keysReady ? '#F59E0B' : '#374151')}" stroke="#FFFFFF" stroke-width="3"/>
+            <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+              ${locks.door ? '✅ 小屋門已開' : (keysReady ? '✨ 終極聖誕賀卡門' : '🔒 需集齊3把鑰匙')}
+            </text>
+          </g>
+        </g>
+
+        <!-- LOCK 1: Big Christmas Tree (Right) -->
+        <g class="svg-hotspot" onclick="openPuzzle('christmas', 'tree')" transform="translate(658, 52)">
+          <rect x="102" y="254" width="32" height="50" fill="#92400E"/>
+          <polygon points="118,22 46,120 190,120" fill="#10B981" stroke="#047857" stroke-width="3"/>
+          <polygon points="118,86 28,200 208,200" fill="#059669" stroke="#047857" stroke-width="3"/>
+          <polygon points="118,150 12,268 224,268" fill="#047857" stroke="#064E3B" stroke-width="3"/>
+          ${locks.tree ? `
+            <!-- Star & Colorful Ornaments appear! -->
+            <polygon points="118,-4 125,12 142,14 129,25 133,42 118,33 103,42 107,25 94,14 111,12" fill="#FACC15" stroke="#F59E0B" stroke-width="2"/>
+            <circle cx="96" cy="96" r="9" fill="#EF4444"/><circle cx="142" cy="102" r="9" fill="#FBBF24"/>
+            <circle cx="76" cy="166" r="10" fill="#EC4899"/><circle cx="122" cy="156" r="10" fill="#38BDF8"/>
+            <circle cx="164" cy="176" r="10" fill="#FACC15"/><circle cx="58" cy="236" r="11" fill="#A855F7"/>
+            <circle cx="116" cy="228" r="11" fill="#EF4444"/><circle cx="172" cy="238" r="11" fill="#38BDF8"/>
+          ` : `
+            <text x="118" y="190" text-anchor="middle" fill="#D1FAE5" font-size="14" font-weight="800">等著掛滿裝飾…</text>
+          `}
+          <g transform="translate(118, 294)">
+            ${!locks.tree ? '<circle cx="-55" cy="0" r="14" fill="#E11D48" class="hotspot-pulse"/>' : ''}
+            <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.tree ? '#10B981' : '#E11D48'}" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+              ${locks.tree ? '✅ ① 聖誕樹亮閃閃' : '① 佈置聖誕樹'}
+            </text>
+          </g>
+        </g>
+
+        <!-- LOCK 2: Festive Christmas Dinner Table (Bottom Left) -->
+        <g class="svg-hotspot" onclick="openPuzzle('christmas', 'feast')" transform="translate(88, 305)">
+          <rect x="0" y="56" width="210" height="22" rx="8" fill="#B45309"/>
+          <rect x="18" y="78" width="16" height="65" fill="#92400E"/>
+          <rect x="176" y="78" width="16" height="65" fill="#92400E"/>
+          <path d="M0,56 L210,56 L200,82 Q150,70 105,82 Q50,70 10,82 Z" fill="#EF4444"/>
+          ${locks.feast ? `
+            <!-- Roast Turkey & Christmas Card appear! -->
+            <ellipse cx="78" cy="48" rx="34" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+            <ellipse cx="78" cy="36" rx="22" ry="15" fill="#D97706"/>
+            <rect x="136" y="24" width="38" height="28" rx="4" fill="#FEF08A" stroke="#10B981" stroke-width="2.5"/>
+            <text x="155" y="43" text-anchor="middle" fill="#E11D48" font-size="14" font-weight="900">💌</text>
+          ` : `
+            <text x="105" y="42" text-anchor="middle" fill="#78350F" font-size="14" font-weight="800">空空的餐桌 🍽️</text>
+          `}
+          <g transform="translate(105, 128)">
+            ${!locks.feast ? '<circle cx="-55" cy="0" r="14" fill="#F59E0B" class="hotspot-pulse"/>' : ''}
+            <rect x="-78" y="-16" width="156" height="32" rx="16" fill="${locks.feast ? '#10B981' : '#F59E0B'}" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">
+              ${locks.feast ? '✅ ② 豐盛聖誕大餐' : '② 聖誕大餐桌'}
+            </text>
+          </g>
+        </g>
+
+        <!-- Decorative Easter Egg: Cute Mini Santa Doll -->
+        <g class="svg-hotspot" onclick="triggerEasterEgg('xmas-santa')" transform="translate(620, 376)">
+          <ellipse cx="40" cy="86" rx="28" ry="8" fill="#92400E" opacity="0.24"/>
+          <circle cx="40" cy="54" r="24" fill="#E11D48"/>
+          <rect x="17" y="54" width="46" height="8" rx="3" fill="#1F2937"/>
+          <rect x="33" y="52" width="14" height="12" rx="2.5" fill="none" stroke="#FACC15" stroke-width="2.5"/>
+          <circle cx="40" cy="28" r="16" fill="#FDE68A"/>
+          <path d="M22,22 Q40,-2 58,22 Z" fill="#E11D48"/>
+          <rect x="20" y="20" width="40" height="7" rx="3.5" fill="#FFFFFF"/>
+          <circle cx="40" cy="5" r="5.5" fill="#FFFFFF"/>
+          <ellipse cx="40" cy="36" rx="16" ry="10" fill="#FFFFFF"/>
+          <circle cx="34" cy="26" r="2.2" fill="#1F2937"/><circle cx="46" cy="26" r="2.2" fill="#1F2937"/>
+          <circle cx="40" cy="30" r="3" fill="#EF4444"/>
+          <ellipse cx="30" cy="30" rx="3.5" ry="2" fill="#FDA4AF"/><ellipse cx="50" cy="30" rx="3.5" ry="2" fill="#FDA4AF"/>
+          <text x="40" y="104" text-anchor="middle" fill="#7F1D1D" font-size="13" font-weight="800">🎅 聖誕老人</text>
+        </g>
+      </svg>`;
+    }
+
+    function triggerEasterEgg(eggId) {
+      SoundEngine.playCorrect();
+      const msgs = {
+        'cny-orange': '🍊 發現彩蛋「四季桔」！祝你大吉大利、萬事如意！',
+        'cny-lion': '🦁 發現彩蛋「看獅子舞」！咚咚鏘～好熱鬧呀！',
+        'mid-lotus': '🪷 發現彩蛋「賞花燈」！去香港綵燈會可以看到美麗花燈喔！',
+        'mid-rabbit': '🐰 發現彩蛋「玉兔」！晚上一起一邊賞月，一邊聽講嫦娥奔月的故事吧！',
+        'xmas-santa': '🎅 發現彩蛋「聖誕老人」！他正準備把聖誕禮物放進襪子裏呢！'
+      };
+      showToast(msgs[eggId] || '✨ 發現節日小彩蛋！');
+    }
+
+    // =========================================================================
+    // 7. MAIN RENDERING: HUB LOBBY & ROOM VIEWS
+    // =========================================================================
+    function renderApp() {
+      const theme = state.screen;
+      document.body.setAttribute('data-theme', theme);
+      SoundEngine.setTheme(theme);
+      renderGarland(theme);
+      renderAmbientParticles(theme);
+
+      // Update Header
+      const btnHome = document.getElementById('btn-home');
+      const headerIcon = document.getElementById('header-badge-icon');
+      const headerTitle = document.getElementById('header-title');
+      const headerSub = document.getElementById('header-sub');
+      const progPill = document.getElementById('room-progress-pill');
+      const progText = document.getElementById('room-progress-text');
+      const trackLabel = document.getElementById('music-track-name');
+      const portCount = document.getElementById('portfolio-count');
+      const musicBtn = document.getElementById('btn-music-toggle');
+      const sfxBtn = document.getElementById('btn-sfx-toggle');
+
+      portCount.textContent = state.writings.length;
+      musicBtn.textContent = state.musicEnabled ? '🎵 音樂開' : '🔇 音樂關';
+      sfxBtn.textContent = state.sfxEnabled ? '🔊' : '🔈';
+      const volSlider = document.getElementById('music-volume');
+      if (volSlider) volSlider.value = Math.round(state.volume * 100);
+
+      if (theme === 'hub') {
+        btnHome.classList.add('hidden');
+        progPill.classList.add('hidden');
+        progPill.classList.remove('flex');
+        headerIcon.textContent = '🎪';
+        headerTitle.textContent = '節日奇幻密室樂園';
+        headerSub.textContent = '輕鬆玩轉詞彙與寫作！';
+        trackLabel.textContent = '歡樂樂園曲';
+        renderHub();
+      } else {
+        const f = BOOKLET_DATA[theme];
+        const locks = state.progress[theme].locks;
+        const solvedCount = Object.values(locks).filter(Boolean).length;
+        btnHome.classList.remove('hidden');
+        progPill.classList.remove('hidden');
+        progPill.classList.add('flex');
+        progText.textContent = `${solvedCount}/4`;
+        headerIcon.textContent = theme === 'cny' ? '🏮' : (theme === 'midautumn' ? '🌕' : '🎄');
+        headerTitle.textContent = `${f.name}密室：${f.roomTitle}`;
+        headerSub.textContent = `小幫手「${f.mascotName}」陪你闖關！`;
+        trackLabel.textContent = f.trackTitle;
+        renderRoom(theme);
+      }
+    }
+
+    function renderHub() {
+      const root = document.getElementById('app-root');
+      const totalEscaped = ['cny', 'midautumn', 'christmas'].filter(id => state.progress[id].locks.door).length;
+
+      const roomCards = [
+        {
+          id: 'cny', emoji: '🏮', cardClass: 'room-card-cny',
+          tags: ['48 個春節詞彙', '花車與煙火', '春聯寫作鎖'],
+          desc: '打掃客廳、配對拜年祝賀語、填寫年宵與煙火例句，最後寫出你的春節微日記！',
+          btnText: '進入春節密室 🚀'
+        },
+        {
+          id: 'midautumn', emoji: '🌕', cardClass: 'room-card-mid',
+          tags: ['猜食物燈謎', '香港綵燈會', '一邊……一邊……'],
+          desc: '點亮涼亭兔子燈籠、吹散遮月烏雲、活用「既有……也有……」句式逃出月光庭園！',
+          btnText: '進入中秋密室 🚀'
+        },
+        {
+          id: 'christmas', emoji: '🎄', cardClass: 'room-card-xmas',
+          tags: ['佈置聖誕樹', '高樓聖誕燈飾', '寫聖誕賀卡'],
+          desc: '裝飾閃亮聖誕樹、準備火雞大餐、認識「目不暇接」，親手寫出溫馨聖誕小故事！',
+          btnText: '進入聖誕密室 🚀'
+        }
+      ];
+
+      root.innerHTML = `
+        <section class="space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="cute-card p-5 sm:p-7 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+              <div class="space-y-3 text-center md:text-left max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold text-sm">
+                  ✨ 邊玩密室逃脫，邊打好寫作基礎
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight" style="color: var(--text-main);">
+                  歡迎來到「節日奇幻密室樂園」！
+                </h2>
+                <p class="text-sm sm:text-base font-semibold" style="color: var(--text-sub);">
+                  請選擇一個節日房間，點擊場景裏發光的物品解開 <strong>3 個詞彙機關</strong>，收集齊 3 把節日鑰匙，再用學到的詞語完成 <strong>終極寫作密碼</strong> 就能成功逃脫！
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-1">
+                  <span class="px-3.5 py-1.5 rounded-full bg-white border-2 border-pink-300 font-extrabold text-sm text-pink-700">
+                    🏆 已逃脫密室：${totalEscaped} / 3
+                  </span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white border-2 border-sky-300 font-extrabold text-sm text-sky-700">
+                    ✍️ 已完成寫作：${state.writings.length} 篇
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${getMascotSVG('cny', 78)}
+                ${getMascotSVG('midautumn', 82)}
+                ${getMascotSVG('christmas', 78)}
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Festival Escape Room Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${roomCards.map(rc => {
+              const f = BOOKLET_DATA[rc.id];
+              const locks = state.progress[rc.id].locks;
+              const solved = Object.values(locks).filter(Boolean).length;
+              const escaped = locks.door;
+              return `
+                <article class="${rc.cardClass} room-card-hover rounded-3xl p-5 flex flex-col justify-between shadow-lg">
+                  <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-3xl">${rc.emoji}</span>
+                        <div>
+                          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/80 text-gray-700">
+                            ${escaped ? '🎉 已成功逃脫' : `進度 ${solved}/4`}
+                          </span>
+                          <h3 class="text-xl font-black mt-1 text-gray-900">${f.name}密室</h3>
+                        </div>
+                      </div>
+                      <div class="shrink-0">${getMascotSVG(rc.id, 68)}</div>
+                    </div>
+
+                    <p class="font-extrabold text-base text-gray-800">${f.roomTitle}</p>
+                    <p class="text-sm font-semibold text-gray-700 leading-relaxed">${rc.desc}</p>
+
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${rc.tags.map(t => `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 border border-black/10 text-gray-800">${t}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <div class="pt-5 space-y-2.5">
+                    <div class="w-full h-3 rounded-full bg-white/70 overflow-hidden border border-black/10">
+                      <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-500" style="width:${(solved/4)*100}%"></div>
+                    </div>
+                    <button onclick="enterRoom('${rc.id}')" class="w-full cute-btn ${escaped ? 'cute-btn-green' : ''} py-2.5 text-base">
+                      ${escaped ? '🌟 再次遊玩／重溫詞彙' : rc.btnText}
+                    </button>
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderRoom(festId) {
+      const f = BOOKLET_DATA[festId];
+      const locks = state.progress[festId].locks;
+      const root = document.getElementById('app-root');
+
+      const lockMeta = {
+        cny: [
+          { key: 'clean', icon: '🧹', label: '① 大掃除機關', reward: '🔑 春聯鑰匙' },
+          { key: 'greet', icon: '🧧', label: '② 拜年祝賀鎖', reward: '🧧 吉祥紅包' },
+          { key: 'feast', icon: '🎆', label: '③ 年宵全盒鎖', reward: '🎆 煙火鑰匙' },
+          { key: 'door', icon: '🚪', label: '④ 終極寫作門', reward: '🏆 春節勳章' }
+        ],
+        midautumn: [
+          { key: 'table', icon: '🥮', label: '① 美食燈謎鎖', reward: '🥮 月餅令牌' },
+          { key: 'lantern', icon: '🏮', label: '② 點亮花燈鎖', reward: '🏮 兔燈鑰匙' },
+          { key: 'scroll', icon: '🌕', label: '③ 撥雲見月鎖', reward: '🌕 明月玉佩' },
+          { key: 'door', icon: '🚪', label: '④ 終極寫作月門', reward: '🏆 中秋勳章' }
+        ],
+        christmas: [
+          { key: 'tree', icon: '🎄', label: '① 佈置聖誕樹', reward: '⭐ 聖誕之星' },
+          { key: 'feast', icon: '🦃', label: '② 聖誕大餐桌', reward: '🎁 禮物鑰匙' },
+          { key: 'window', icon: '🌃', label: '③ 點亮燈飾窗', reward: '✨ 彩燈鑰匙' },
+          { key: 'door', icon: '🚪', label: '④ 終極寫作大門', reward: '🏆 聖誕勳章' }
+        ]
+      }[festId];
+
+      const keysCount = lockMeta.slice(0, 3).filter(m => locks[m.key]).length;
+      const hintSpeech = locks.door
+        ? `太棒了！你已成功逃出${f.name}密室！可以隨時重玩機關，或點「📖 寫作寶典」溫習全部字詞！`
+        : keysCount < 3
+          ? `你好！我是${f.mascotName}！請點擊房間裏閃亮亮的 ① ② ③ 物件解開機關（已經收集 ${keysCount}/3 把鑰匙啦）！`
+          : `好厲害！你收集齊 3 把鑰匙了！快點擊中間的「✨ 終極寫作門」，完成小寫作就能逃脫囉！`;
+
+      root.innerHTML = `
+        <section class="space-y-4">
+          <!-- Mascot Dialogue & Clue Helper Bar -->
+          <div class="cute-card p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button onclick="showMascotTip('${festId}')" class="shrink-0 cursor-pointer bg-transparent border-0 p-0" title="點我聽小幫手提示">
+                ${getMascotSVG(festId, 74)}
+              </button>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                  <span class="font-black text-sm text-amber-900">${f.mascotName}（${f.mascotRole}）</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white text-amber-700 border border-amber-200 shrink-0" style="white-space:nowrap;">小提示</span>
+                </div>
+                <p class="text-sm font-bold text-gray-800 m-0">${hintSpeech}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="showMascotTip('${festId}')" class="cute-btn cute-btn-sec text-sm">
+                💡 給我線索
+              </button>
+              <button onclick="resetRoom('${festId}')" class="cute-btn cute-btn-sec text-sm">
+                🔄 重玩此密室
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Escape Room Stage -->
+          <div class="cute-card p-2.5 sm:p-4">
+            <div class="flex items-center justify-between px-2 pb-2 text-xs sm:text-sm font-bold" style="color: var(--text-sub);">
+              <span>👆 直接點擊圖中發光的機關或彩蛋物件開始解謎！</span>
+              <span class="hidden sm:inline">點擊物件可聽字詞解釋與發音</span>
+            </div>
+            ${getRoomStageSVG(festId)}
+          </div>
+
+          <!-- Bottom Accessible Lock & Inventory Bar -->
+          <div class="cute-card p-3.5 sm:p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-black text-base" style="color: var(--text-main);">🎒 密室機關與鑰匙道具欄</h3>
+              <span class="text-xs sm:text-sm font-bold" style="color: var(--text-sub);">手機或電腦都能直接點下方按鈕開鎖</span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${lockMeta.map((m, idx) => {
+                const isSolved = locks[m.key];
+                const isDoorLocked = m.key === 'door' && keysCount < 3;
+                return `
+                  <button onclick="openPuzzle('${festId}', '${m.key}')"
+                    class="p-3 rounded-2xl border-2 text-left transition cursor-pointer flex items-center gap-2.5 ${
+                      isSolved
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                        : isDoorLocked
+                          ? 'bg-gray-100 border-gray-300 text-gray-600'
+                          : 'bg-white border-amber-400 hover:bg-amber-50 text-gray-900 shadow-sm'
+                    }">
+                    <span class="text-2xl shrink-0">${isSolved ? '✅' : (isDoorLocked ? '🔒' : m.icon)}</span>
+                    <div class="min-w-0">
+                      <div class="font-black text-sm truncate">${m.label}</div>
+                      <div class="text-xs font-bold truncate ${isSolved ? 'text-emerald-700' : 'text-amber-700'}">
+                        ${isSolved ? `已獲得 ${m.reward}` : (isDoorLocked ? '需集齊 3 把鑰匙' : `獎勵：${m.reward}`)}
+                      </div>
+                    </div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Unlocked Booklet Sentences Strip -->
+          <div class="cute-card p-4">
+            <h3 class="font-black text-base mb-2" style="color: var(--text-main);">📜 已收集的《節日篇》寫作好句</h3>
+            <div class="space-y-2">
+              ${f.sentences.map((s, idx) => {
+                const unlocked = isSentenceUnlocked(festId, idx);
+                return unlocked
+                  ? `<div class="p-3 rounded-xl bg-amber-50/90 border-2 border-amber-200 flex items-start justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-sm sm:text-base text-gray-900">${highlightIdioms(s.text, s.idioms)}</p>
+                        <p class="text-xs font-bold text-amber-800 mt-1">💡 ${s.note}</p>
+                      </div>
+                      <button onclick="speakWord('${s.text.replace(/'/g, '')}')" class="cute-btn cute-btn-sec text-xs px-2.5 py-1 shrink-0">🔊</button>
+                    </div>`
+                  : `<div class="p-2.5 rounded-xl bg-gray-100 border border-dashed border-gray-300 text-xs sm:text-sm font-bold text-gray-500">
+                      🔒 例句 ${idx + 1}：解開對應密室機關後即可收集這句好句！
+                    </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function isSentenceUnlocked(festId, idx) {
+      const l = state.progress[festId].locks;
+      if (l.door) return true;
+      if (festId === 'cny') {
+        if (idx === 0) return l.clean;
+        if (idx === 2) return l.greet;
+        return l.feast;
+      }
+      if (festId === 'midautumn') {
+        if (idx === 0) return l.table;
+        if (idx === 3) return l.scroll;
+        return l.lantern;
+      }
+      if (festId === 'christmas') {
+        if (idx === 3) return l.tree || l.feast;
+        if (idx === 4) return l.window;
+        return l.feast;
+      }
+      return false;
+    }
+
+    function highlightIdioms(text, idioms) {
+      let out = text;
+      idioms.forEach(id => {
+        out = out.split(id).join(`<span class="idiom-hl">${id}</span>`);
+      });
+      return out;
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION & CONTROLS
+    // =========================================================================
+    function enterRoom(festId) {
+      SoundEngine.unlockAndStart();
+      SoundEngine.playClick();
+      state.screen = festId;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHub() {
+      SoundEngine.playClick();
+      state.screen = 'hub';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetRoom(festId) {
+      SoundEngine.playClick();
+      const locks = state.progress[festId].locks;
+      Object.keys(locks).forEach(k => { locks[k] = false; });
+      saveState();
+      renderApp();
+      showToast('🔄 已重置密室，重新開始挑戰吧！');
+    }
+
+    function toggleMusic() {
+      SoundEngine.unlockAndStart();
+      state.musicEnabled = !state.musicEnabled;
+      if (state.musicEnabled) {
+        SoundEngine.startLoop();
+        showToast('🎵 已開啟節日背景音樂！');
+      } else {
+        SoundEngine.stopLoop();
+        showToast('🔇 已暫停背景音樂');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      if (state.sfxEnabled) SoundEngine.playClick();
+      saveState();
+      renderApp();
+    }
+
+    function changeVolume(val) {
+      SoundEngine.unlockAndStart();
+      SoundEngine.setVolume(Number(val) / 100);
+      saveState();
+    }
+
+    function showMascotTip(festId) {
+      SoundEngine.playClick();
+      const l = state.progress[festId].locks;
+      const tips = {
+        cny: !l.clean ? '💡 年年提示：先點擊門左邊的「① 大掃除機關」，分辨哪些是春節活動、哪些是應節食品吧！'
+          : !l.greet ? '💡 年年提示：點擊右上方的「② 拜年祝賀鎖」，替不同對象送上最適合的祝福！'
+          : !l.feast ? '💡 年年提示：點擊右下方的「③ 年宵全盒鎖」，填出看煙火和花車巡遊的好詞！'
+          : !l.door ? '💡 年年提示：集齊 3 把鑰匙啦！點擊中間的「✨ 終極寫作門」，用至少 2 個春節詞語寫一句話就能通關！'
+          : '🎉 你太棒了！已經把春節詞彙都學會囉！',
+        midautumn: !l.table ? '💡 圓圓提示：點擊左下方的「① 美食燈謎鎖」，猜出 5 種中秋節食品與物品！'
+          : !l.lantern ? '💡 圓圓提示：點擊左邊涼亭的「② 點亮花燈鎖」，練習「既有……也有……」和「一邊……一邊……」句式！'
+          : !l.scroll ? '💡 圓圓提示：點擊天上被雲遮住的「③ 撥雲見月鎖」，挑出中秋活動讓月亮重現光明！'
+          : !l.door ? '💡 圓圓提示：月亮門開啟中！點擊中間的「✨ 終極寫作月門」，寫一段中秋節短文吧！'
+          : '🎉 圓圓為你拍拍手！人月兩團圓！',
+        christmas: !l.tree ? '💡 冬冬提示：點擊右邊的「① 佈置聖誕樹」，把 9 個聖誕詞彙掛到正確分類上！'
+          : !l.feast ? '💡 冬冬提示：點擊左下方的「② 聖誕大餐桌」，完成火雞大餐與聖誕卡故事！'
+          : !l.window ? '💡 冬冬提示：點擊左上窗戶「③ 點亮燈飾窗」，認識成語「目不暇接」並重組句子！'
+          : !l.door ? '💡 冬冬提示：點擊中間紅色的「✨ 終極寫作大門」，寫一張屬於你的聖誕賀卡即可逃脫！'
+          : '🎉 冬冬祝你聖誕快樂、新年進步！'
+      };
+      showToast(tips[festId]);
+    }
+
+    // =========================================================================
+    // 9. MODAL SYSTEM & ALL 12 PUZZLES
+    // =========================================================================
+    let activePuzzle = null;
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+      activePuzzle = null;
+    }
+
+    function markLockSolved(festId, lockKey, rewardMsg) {
+      const wasSolved = state.progress[festId].locks[lockKey];
+      state.progress[festId].locks[lockKey] = true;
+      saveState();
+      if (lockKey === 'door') {
+        SoundEngine.playVictory();
+        launchConfetti();
+      } else {
+        SoundEngine.playUnlock();
+        launchConfetti();
+      }
+      closeModal();
+      renderApp();
+      if (lockKey === 'door') {
+        openVictoryModal(festId);
+      } else if (!wasSolved) {
+        showToast(`🔓 解鎖成功！獲得 ${rewardMsg}`);
+      } else {
+        showToast(`✅ 複習完成！`);
+      }
+    }
+
+    function openPuzzle(festId, lockKey) {
+      SoundEngine.playClick();
+      const locks = state.progress[festId].locks;
+      if (lockKey === 'door') {
+        const keysCount = Object.keys(locks).filter(k => k !== 'door' && locks[k]).length;
+        if (keysCount < 3) {
+          SoundEngine.playWrong();
+          showToast(`🔒 還差 ${3 - keysCount} 把鑰匙喔！請先解開房間裏的 ① ② ③ 機關！`);
+          return;
+        }
+        openFinalWritingPuzzle(festId);
+        return;
+      }
+
+      if (festId === 'cny' && lockKey === 'clean') return openCnyClean();
+      if (festId === 'cny' && lockKey === 'greet') return openCnyGreet();
+      if (festId === 'cny' && lockKey === 'feast') return openFillBlanksPuzzle('cny', 'feast', {
+        title: '🎆 ③ 年宵與煙火密碼鎖',
+        subtitle: '請點選下方詞語卡，填入《節日篇》春節例句的正確空格裏！',
+        reward: '🎆 煙火金鑰匙',
+        sentences: [
+          { parts: ['晚飯後，我們一家', '。那裏', '，真熱鬧啊！'], answers: ['逛年宵市場', '人山人海'] },
+          { parts: ['我們', '地看着天空，每看見一個', '升空，都一同歡呼拍掌。'], answers: ['目不轉睛', '煙火'] },
+          { parts: ['音樂響起，十多輛', '的', '和二十多支陣容鼎盛的表演隊伍，開始巡遊了。'], answers: ['五彩繽紛', '花車'] }
+        ],
+        chips: ['逛年宵市場', '人山人海', '目不轉睛', '煙火', '五彩繽紛', '花車']
+      });
+
+      if (festId === 'midautumn' && lockKey === 'table') return openMidTable();
+      if (festId === 'midautumn' && lockKey === 'lantern') return openFillBlanksPuzzle('midautumn', 'lantern', {
+        title: '🏮 ② 點亮香港綵燈會',
+        subtitle: '填入適當的連接詞與中秋詞彙，點亮涼亭裏的花燈！',
+        reward: '🏮 兔子花燈鑰匙',
+        sentences: [
+          { parts: ['玩具店裏', '傳統的兔子燈籠，', '新穎的卡通人物燈籠。'], answers: ['既有', '也有'] },
+          { parts: ['每年中秋節，香港不少地方都會舉辦', '，市民可以觀賞到美麗的大型', '。'], answers: ['綵燈會', '花燈'] },
+          { parts: ['我們', '賞月，', '聽爸爸講嫦娥奔月的故事。'], answers: ['一邊', '一邊'] }
+        ],
+        chips: ['既有', '也有', '綵燈會', '花燈', '一邊', '一邊']
+      });
+      if (festId === 'midautumn' && lockKey === 'scroll') return openMidScroll();
+
+      if (festId === 'christmas' && lockKey === 'tree') return openXmasTree();
+      if (festId === 'christmas' && lockKey === 'feast') return openFillBlanksPuzzle('christmas', 'feast', {
+        title: '🦃 ② 聖誕大餐與驚喜賀卡',
+        subtitle: '點選字詞卡填入聖誕小故事，讓餐桌上出現美味大餐與賀卡！',
+        reward: '🎁 禮物盒鑰匙',
+        sentences: [
+          { parts: ['百貨公司和商店都擠滿了選購', '的人潮。'], answers: ['聖誕禮物'] },
+          { parts: ['爸爸、媽媽帶我和弟弟出外吃了一頓豐富的', '，還有美味的', '！'], answers: ['聖誕大餐', '火雞'] },
+          { parts: ['弟弟畫了一張', '送給媽媽，讓媽媽', '。'], answers: ['聖誕卡', '十分驚喜'] },
+          { parts: ['我和媽媽在家中佈置聖誕樹，', '地迎接聖誕節的來臨。'], answers: ['興高采烈'] }
+        ],
+        chips: ['聖誕禮物', '聖誕大餐', '火雞', '聖誕卡', '十分驚喜', '興高采烈']
+      });
+      if (festId === 'christmas' && lockKey === 'window') return openXmasWindow();
+    }
+
+    // ---------- Puzzle 1: CNY Clean (Category Sort) ----------
+    function openCnyClean() {
+      const items = [
+        { text: '大掃除', cat: 'act' }, { text: '年糕', cat: 'food' },
+        { text: '貼春聯', cat: 'act' }, { text: '蘿蔔糕', cat: 'food' },
+        { text: '佈置家居', cat: 'act' }, { text: '湯圓', cat: 'food' },
+        { text: '吃年夜飯', cat: 'act' }, { text: '煎堆', cat: 'food' }
+      ];
+      activePuzzle = { type: 'cny-clean', items, placed: {}, selectedWord: null };
+      renderCnyClean();
+    }
+
+    function renderCnyClean() {
+      const p = activePuzzle;
+      const trayItems = p.items.filter(it => !p.placed[it.text]);
+      const actItems = p.items.filter(it => p.placed[it.text] === 'act');
+      const foodItems = p.items.filter(it => p.placed[it.text] === 'food');
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">春節機關 ①</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🧹 煥然一新大掃除（分類收納鎖）</h3>
+                <p class="text-sm font-semibold text-gray-600">先點選一個詞語卡，再點選它應該放入的收納籃！（點籃子內的詞卡可取出）</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Tray -->
+            <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200">
+              <div class="text-xs font-extrabold text-amber-800 mb-2">待分類字詞卡（點擊選取）：</div>
+              <div class="flex flex-wrap gap-2 min-h-[42px]">
+                ${trayItems.length === 0
+                  ? '<span class="text-sm font-bold text-emerald-700">✨ 全部字詞卡已放好！請按下方「檢查並開鎖」！</span>'
+                  : trayItems.map(it => `
+                    <button onclick="cnyCleanSelect('${it.text}')" class="word-chip ${p.selectedWord === it.text ? 'selected' : ''}">
+                      ${it.text}
+                    </button>`).join('')
+                }
+              </div>
+            </div>
+
+            <!-- Two Baskets -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div onclick="cnyCleanDrop('act')" class="p-4 rounded-2xl border-4 border-dashed border-rose-400 bg-rose-50/80 cursor-pointer hover:bg-rose-100/70 transition min-h-[145px]">
+                <div class="font-black text-base text-rose-800 mb-2 flex items-center justify-between">
+                  <span>🏮 春節活動（點此放入）</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-white">${actItems.length}/4</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${actItems.map(it => `<button onclick="event.stopPropagation(); cnyCleanRemove('${it.text}')" class="word-chip">${it.text} ✕</button>`).join('')}
+                </div>
+              </div>
+
+              <div onclick="cnyCleanDrop('food')" class="p-4 rounded-2xl border-4 border-dashed border-amber-500 bg-amber-50/80 cursor-pointer hover:bg-amber-100/70 transition min-h-[145px]">
+                <div class="font-black text-base text-amber-900 mb-2 flex items-center justify-between">
+                  <span>🍡 應節食品／物品（點此放入）</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-white">${foodItems.length}/4</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${foodItems.map(it => `<button onclick="event.stopPropagation(); cnyCleanRemove('${it.text}')" class="word-chip">${it.text} ✕</button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button onclick="cnyCleanCheck()" class="cute-btn cute-btn-green text-base px-6 py-2.5">✅ 檢查並開鎖</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function cnyCleanSelect(word) {
+      SoundEngine.playClick();
+      activePuzzle.selectedWord = activePuzzle.selectedWord === word ? null : word;
+      renderCnyClean();
+    }
+
+    function cnyCleanDrop(cat) {
+      if (!activePuzzle.selectedWord) {
+        showToast('👆 請先點選上方的一個詞語卡，再點籃子放入！');
+        return;
+      }
+      SoundEngine.playClick();
+      activePuzzle.placed[activePuzzle.selectedWord] = cat;
+      activePuzzle.selectedWord = null;
+      renderCnyClean();
+    }
+
+    function cnyCleanRemove(word) {
+      SoundEngine.playClick();
+      delete activePuzzle.placed[word];
+      renderCnyClean();
+    }
+
+    function cnyCleanCheck() {
+      const p = activePuzzle;
+      if (Object.keys(p.placed).length < p.items.length) {
+        SoundEngine.playWrong();
+        showToast('請先把全部 8 張詞語卡放入兩個籃子喔！');
+        return;
+      }
+      const wrong = p.items.filter(it => p.placed[it.text] !== it.cat);
+      if (wrong.length === 0) {
+        markLockSolved('cny', 'clean', '🔑 春聯金鑰匙');
+      } else {
+        SoundEngine.playWrong();
+        wrong.forEach(w => { delete p.placed[w.text]; });
+        renderCnyClean();
+        showToast(`有 ${wrong.length} 個詞語放錯籃子啦，已幫你退回上方，再試一次！`);
+      }
+    }
+
+    // ---------- Puzzle 2: CNY Greet (Match Recipients) ----------
+    function openCnyGreet() {
+      activePuzzle = {
+        type: 'cny-greet',
+        targets: [
+          { id: 'grandpa', emoji: '👴👵', who: '爺爺和奶奶', desc: '祝福長輩精神健旺、充滿活力', answer: '龍馬精神' },
+          { id: 'student', emoji: '🎒', who: '學生小明', desc: '祝福小朋友讀書聰明、成績進步', answer: '學業進步' },
+          { id: 'shop', emoji: '🏪', who: '開店的陳叔叔', desc: '祝福店舖客人多、生意越做越好', answer: '生意興隆' },
+          { id: 'family', emoji: '👨‍👩‍👧‍👦', who: '全家大小', desc: '祝福全家人和睦相處、快快樂樂', answer: '一團和氣' }
+        ],
+        choices: ['龍馬精神', '學業進步', '生意興隆', '一團和氣'],
+        assigned: {},
+        selectedPhrase: null,
+        showAll: false
+      };
+      renderCnyGreet();
+    }
+
+    function renderCnyGreet() {
+      const p = activePuzzle;
+      const usedSet = new Set(Object.values(p.assigned));
+      const all18 = BOOKLET_DATA.cny.categories[2].words;
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">春節機關 ②</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🧧 拜年祝賀配對鎖</h3>
+                <p class="text-sm font-semibold text-gray-600">先點選祝賀語，再點選要拜年的對象送出祝福！</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-red-50 border-2 border-red-200 flex flex-wrap gap-2">
+              ${p.choices.map(ch => `
+                <button onclick="cnyGreetPick('${ch}')" class="word-chip ${p.selectedPhrase === ch ? 'selected' : ''} ${usedSet.has(ch) ? 'used' : ''}">
+                  🧧 ${ch}
+                </button>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${p.targets.map(t => {
+                const val = p.assigned[t.id];
+                return `
+                  <div onclick="cnyGreetAssign('${t.id}')" class="p-3.5 rounded-2xl border-2 cursor-pointer transition ${val ? 'bg-amber-50 border-amber-400' : 'bg-white border-gray-300 hover:border-red-400'}">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-3xl">${t.emoji}</span>
+                      <div>
+                        <div class="font-black text-base text-gray-900">${t.who}</div>
+                        <div class="text-xs font-semibold text-gray-600">${t.desc}</div>
+                      </div>
+                    </div>
+                    <div class="mt-2.5">
+                      <span class="inline-block px-3 py-1 rounded-full text-sm font-black ${val ? 'bg-red-600 text-amber-100' : 'bg-gray-100 text-gray-500 border border-dashed border-gray-400'}">
+                        ${val ? `🧧 ${val}（點我清除）` : '點此送上祝賀語'}
+                      </span>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <div class="border-t pt-3">
+              <button onclick="activePuzzle.showAll = !activePuzzle.showAll; renderCnyGreet()" class="text-sm font-extrabold text-red-700 hover:underline cursor-pointer bg-transparent border-0 p-0">
+                ${p.showAll ? '🔼 收起全部 18 個春節祝賀語' : '🔽 展開查看字詞冊全部 18 個春節祝賀語（點擊可朗讀🔊）'}
+              </button>
+              ${p.showAll ? `
+                <div class="mt-2 flex flex-wrap gap-1.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                  ${all18.map(w => `<button onclick="speakWord('${w}')" class="word-chip text-xs py-1 px-2.5">🔊 ${w}</button>`).join('')}
+                </div>` : ''}
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="cnyGreetCheck()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">✅ 送出拜年祝福</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function cnyGreetPick(ch) {
+      SoundEngine.playClick();
+      activePuzzle.selectedPhrase = activePuzzle.selectedPhrase === ch ? null : ch;
+      renderCnyGreet();
+    }
+
+    function cnyGreetAssign(id) {
+      const p = activePuzzle;
+      if (p.assigned[id] && !p.selectedPhrase) {
+        SoundEngine.playClick();
+        delete p.assigned[id];
+        renderCnyGreet();
+        return;
+      }
+      if (!p.selectedPhrase) {
+        showToast('👆 請先點選上方的紅色祝賀語卡！');
+        return;
+      }
+      SoundEngine.playClick();
+      p.assigned[id] = p.selectedPhrase;
+      p.selectedPhrase = null;
+      renderCnyGreet();
+    }
+
+    function cnyGreetCheck() {
+      const p = activePuzzle;
+      if (Object.keys(p.assigned).length < p.targets.length) {
+        SoundEngine.playWrong();
+        showToast('請替每位對象都送上一句祝賀語喔！');
+        return;
+      }
+      const wrong = p.targets.filter(t => p.assigned[t.id] !== t.answer);
+      if (wrong.length === 0) {
+        markLockSolved('cny', 'greet', '🧧 吉祥紅包鑰匙');
+      } else {
+        SoundEngine.playWrong();
+        wrong.forEach(t => delete p.assigned[t.id]);
+        renderCnyGreet();
+        showToast('有幾句祝賀語配對錯了對象，看看提示再配對一次！');
+      }
+    }
+
+    // ---------- Shared Fill-In-The-Blanks Puzzle Engine ----------
+    function openFillBlanksPuzzle(festId, lockKey, config) {
+      const blanks = [];
+      config.sentences.forEach((s, si) => {
+        s.answers.forEach((ans, ai) => {
+          blanks.push({ id: `${si}-${ai}`, expected: ans, value: null, status: '' });
+        });
+      });
+      activePuzzle = {
+        type: 'fill-blanks',
+        festId,
+        lockKey,
+        config,
+        blanks,
+        activeIdx: 0,
+        chips: config.chips.map((text, idx) => ({ idx, text }))
+      };
+      renderFillBlanks();
+    }
+
+    function renderFillBlanks() {
+      const p = activePuzzle;
+      // Track which chip indices are currently used
+      const usedChipIndices = new Set(p.blanks.map(b => b.chipIdx).filter(v => v !== undefined && v !== null));
+      let blankCounter = 0;
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">語境填空機關</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">${p.config.title}</h3>
+                <p class="text-sm font-semibold text-gray-600">${p.config.subtitle}</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Sentences with Blanks -->
+            <div class="space-y-3 bg-amber-50/75 p-4 rounded-2xl border-2 border-amber-200">
+              ${p.config.sentences.map((s, si) => {
+                let html = `<div class="text-base font-bold text-gray-900 leading-loose">`;
+                s.parts.forEach((part, pi) => {
+                  html += part;
+                  if (pi < s.answers.length) {
+                    const bIdx = blankCounter++;
+                    const b = p.blanks[bIdx];
+                    const isAct = p.activeIdx === bIdx;
+                    const cls = b.status === 'correct' ? 'correct' : (b.status === 'wrong' ? 'wrong' : (b.value ? 'filled' : (isAct ? 'active-blank' : '')));
+                    html += `<button onclick="clickBlank(${bIdx})" class="blank-slot ${cls}">${b.value || '＿＿＿'}</button>`;
+                  }
+                });
+                html += `</div>`;
+                return html;
+              }).join('')}
+            </div>
+
+            <!-- Word Bank -->
+            <div class="p-3.5 rounded-2xl bg-white border-2 border-gray-200">
+              <div class="text-xs font-extrabold text-gray-600 mb-2">點選下方詞語卡，自動填入閃亮的空格（點已填的空格可清除）：</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.chips.map(ch => `
+                  <button onclick="pickBlankChip(${ch.idx})" class="word-chip ${usedChipIndices.has(ch.idx) ? 'used' : ''}">
+                    ${ch.text}
+                  </button>`).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button onclick="checkFillBlanks()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">✅ 檢查句子並開鎖</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function clickBlank(bIdx) {
+      SoundEngine.playClick();
+      const b = activePuzzle.blanks[bIdx];
+      if (b.value) {
+        b.value = null;
+        b.chipIdx = null;
+        b.status = '';
+      }
+      activePuzzle.activeIdx = bIdx;
+      renderFillBlanks();
+    }
+
+    function pickBlankChip(chipIdx) {
+      const p = activePuzzle;
+      const chip = p.chips.find(c => c.idx === chipIdx);
+      if (!chip) return;
+      SoundEngine.playClick();
+
+      let targetIdx = p.activeIdx;
+      if (targetIdx === null || targetIdx === undefined || p.blanks[targetIdx]?.value) {
+        targetIdx = p.blanks.findIndex(b => !b.value);
+      }
+      if (targetIdx === -1) return;
+
+      p.blanks[targetIdx].value = chip.text;
+      p.blanks[targetIdx].chipIdx = chip.idx;
+      p.blanks[targetIdx].status = '';
+
+      // Advance activeIdx to next empty blank
+      const nextEmpty = p.blanks.findIndex((b, idx) => idx > targetIdx && !b.value);
+      p.activeIdx = nextEmpty !== -1 ? nextEmpty : p.blanks.findIndex(b => !b.value);
+      renderFillBlanks();
+    }
+
+    function checkFillBlanks() {
+      const p = activePuzzle;
+      if (p.blanks.some(b => !b.value)) {
+        SoundEngine.playWrong();
+        showToast('還有空格沒有填好喔！');
+        return;
+      }
+      let wrongCount = 0;
+      p.blanks.forEach(b => {
+        if (b.value === b.expected) {
+          b.status = 'correct';
+        } else {
+          b.status = 'wrong';
+          wrongCount++;
+        }
+      });
+      if (wrongCount === 0) {
+        markLockSolved(p.festId, p.lockKey, p.config.reward);
+      } else {
+        SoundEngine.playWrong();
+        renderFillBlanks();
+        showToast(`有 ${wrongCount} 個紅色空格需要調整，點一下空格就可以重選喔！`);
+      }
+    }
+
+    // ---------- Puzzle: Mid-Autumn Lock 1 (Riddles) ----------
+    function openMidTable() {
+      activePuzzle = {
+        type: 'mid-table',
+        riddles: [
+          { id: 'r1', clue: '① 切開橫切面像一顆五角星，酸酸甜甜真開胃！', answer: '楊桃' },
+          { id: 'r2', clue: '② 圓滾滾又香甜的傳統糕點，象徵人月兩團圓！', answer: '月餅' },
+          { id: 'r3', clue: '③ 綠黃色外皮厚厚的，剝開果肉一瓣瓣真清甜！', answer: '柚子' },
+          { id: 'r4', clue: '④ 紫白色的中秋應節食物，吃起來粉粉鬆鬆的！', answer: '芋頭' },
+          { id: 'r5', clue: '⑤ 晚上提在手上會發光，有傳統兔子也有卡通造型！', answer: '燈籠' }
+        ],
+        choices: ['楊桃', '月餅', '柚子', '芋頭', '燈籠'],
+        assigned: {},
+        selectedWord: null
+      };
+      renderMidTable();
+    }
+
+    function renderMidTable() {
+      const p = activePuzzle;
+      const usedSet = new Set(Object.values(p.assigned));
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">中秋機關 ①</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🥮 團圓美食燈謎鎖</h3>
+                <p class="text-sm font-semibold text-gray-600">先點選下方的中秋物品卡，再點選對應的燈謎把它放上石桌！</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-purple-50 border-2 border-purple-200 flex flex-wrap gap-2">
+              ${p.choices.map(ch => `
+                <button onclick="midTablePick('${ch}')" class="word-chip ${p.selectedWord === ch ? 'selected' : ''} ${usedSet.has(ch) ? 'used' : ''}">
+                  ✨ ${ch}
+                </button>`).join('')}
+            </div>
+
+            <div class="space-y-2.5">
+              ${p.riddles.map(r => {
+                const val = p.assigned[r.id];
+                return `
+                  <div onclick="midTableAssign('${r.id}')" class="p-3 rounded-2xl border-2 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition ${val ? 'bg-amber-50 border-amber-400' : 'bg-white border-gray-200 hover:border-purple-400'}">
+                    <span class="font-bold text-sm sm:text-base text-gray-800">${r.clue}</span>
+                    <span class="px-3.5 py-1 rounded-full text-sm font-black shrink-0 text-center ${val ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-500 border border-dashed border-gray-400'}">
+                      ${val ? `${val}（點我重選）` : '點此填入謎底'}
+                    </span>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="midTableCheck()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">✅ 揭曉燈謎並開鎖</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function midTablePick(w) {
+      SoundEngine.playClick();
+      activePuzzle.selectedWord = activePuzzle.selectedWord === w ? null : w;
+      renderMidTable();
+    }
+
+    function midTableAssign(id) {
+      const p = activePuzzle;
+      if (p.assigned[id] && !p.selectedWord) {
+        SoundEngine.playClick();
+        delete p.assigned[id];
+        renderMidTable();
+        return;
+      }
+      if (!p.selectedWord) {
+        showToast('👆 請先點選上方的詞語卡！');
+        return;
+      }
+      SoundEngine.playClick();
+      p.assigned[id] = p.selectedWord;
+      p.selectedWord = null;
+      renderMidTable();
+    }
+
+    function midTableCheck() {
+      const p = activePuzzle;
+      if (Object.keys(p.assigned).length < p.riddles.length) {
+        SoundEngine.playWrong();
+        showToast('還有燈謎沒填入謎底喔！');
+        return;
+      }
+      const wrong = p.riddles.filter(r => p.assigned[r.id] !== r.answer);
+      if (wrong.length === 0) {
+        markLockSolved('midautumn', 'table', '🥮 月餅令牌');
+      } else {
+        SoundEngine.playWrong();
+        wrong.forEach(r => delete p.assigned[r.id]);
+        renderMidTable();
+        showToast(`有 ${wrong.length} 題猜錯啦，看看線索再試一次！`);
+      }
+    }
+
+    // ---------- Puzzle: Mid-Autumn Lock 3 (Activities Filter + Moon Blanks) ----------
+    function openMidScroll() {
+      activePuzzle = {
+        type: 'mid-scroll',
+        options: [
+          { text: '賞月', isTrue: true },
+          { text: '放爆竹', isTrue: false },
+          { text: '玩燈籠', isTrue: true },
+          { text: '賞花燈', isTrue: true },
+          { text: '佈置聖誕樹', isTrue: false },
+          { text: '吃月餅', isTrue: true },
+          { text: '講嫦娥奔月的故事', isTrue: true }
+        ],
+        selectedActs: new Set(),
+        b1: null,
+        b2: null,
+        activeSlot: 1
+      };
+      renderMidScroll();
+    }
+
+    function renderMidScroll() {
+      const p = activePuzzle;
+      const blankChoices = ['又圓又亮', '人月兩團圓'];
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">中秋機關 ③</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🌕 吹散烏雲見滿月</h3>
+                <p class="text-sm font-semibold text-gray-600">完成兩步任務，讓又圓又亮的滿月重新照亮庭園！</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 space-y-2.5">
+              <div class="font-black text-sm text-indigo-900">第一步：請選出 5 個真正的「中秋節活動」（小心有兩個其他節日的干擾項！）</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.options.map(op => `
+                  <button onclick="midScrollToggleAct('${op.text}')" class="word-chip ${p.selectedActs.has(op.text) ? 'selected' : ''}">
+                    ${p.selectedActs.has(op.text) ? '✅ ' : ''}${op.text}
+                  </button>`).join('')}
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 space-y-2.5">
+              <div class="font-black text-sm text-amber-900">第二步：填入形容月亮與團圓意義的好詞</div>
+              <div class="text-base font-bold text-gray-900 leading-loose">
+                中秋節的晚上，月亮
+                <button onclick="midScrollSlot(1)" class="blank-slot ${p.b1 ? 'filled' : (p.activeSlot===1?'active-blank':'')}">${p.b1 || '＿＿＿'}</button>
+                ，象徵着
+                <button onclick="midScrollSlot(2)" class="blank-slot ${p.b2 ? 'filled' : (p.activeSlot===2?'active-blank':'')}">${p.b2 || '＿＿＿'}</button>
+                的意思。
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${blankChoices.map(c => `
+                  <button onclick="midScrollPickWord('${c}')" class="word-chip ${(p.b1===c || p.b2===c) ? 'used' : ''}">${c}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="midScrollCheck()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">✅ 吹散烏雲開鎖</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function midScrollToggleAct(t) {
+      SoundEngine.playClick();
+      if (activePuzzle.selectedActs.has(t)) activePuzzle.selectedActs.delete(t);
+      else activePuzzle.selectedActs.add(t);
+      renderMidScroll();
+    }
+
+    function midScrollSlot(n) {
+      SoundEngine.playClick();
+      if (n === 1 && activePuzzle.b1) activePuzzle.b1 = null;
+      if (n === 2 && activePuzzle.b2) activePuzzle.b2 = null;
+      activePuzzle.activeSlot = n;
+      renderMidScroll();
+    }
+
+    function midScrollPickWord(w) {
+      SoundEngine.playClick();
+      const p = activePuzzle;
+      if (p.activeSlot === 1 || !p.b1) {
+        p.b1 = w;
+        p.activeSlot = 2;
+      } else {
+        p.b2 = w;
+      }
+      renderMidScroll();
+    }
+
+    function midScrollCheck() {
+      const p = activePuzzle;
+      const trueSet = new Set(p.options.filter(o => o.isTrue).map(o => o.text));
+      const actsOk = p.selectedActs.size === trueSet.size && [...p.selectedActs].every(x => trueSet.has(x));
+      if (!actsOk) {
+        SoundEngine.playWrong();
+        showToast('第一步請剛剛好選出 5 個中秋節活動（排除「放爆竹」和「佈置聖誕樹」）！');
+        return;
+      }
+      if (p.b1 !== '又圓又亮' || p.b2 !== '人月兩團圓') {
+        SoundEngine.playWrong();
+        showToast('第二步的好詞順序不對喔，點一下空格重新填入吧！');
+        return;
+      }
+      markLockSolved('midautumn', 'scroll', '🌕 明月玉佩');
+    }
+
+    // ---------- Puzzle: Christmas Lock 1 (Ornament Sort) ----------
+    function openXmasTree() {
+      const items = [
+        { text: '看聖誕燈飾', cat: 'act' },
+        { text: '火雞', cat: 'item' },
+        { text: '聖誕快樂', cat: 'greet' },
+        { text: '送聖誕禮物', cat: 'act' },
+        { text: '聖誕卡', cat: 'item' },
+        { text: '新年快樂', cat: 'greet' },
+        { text: '佈置聖誕樹', cat: 'act' },
+        { text: '聖誕老人', cat: 'item' },
+        { text: '新年進步', cat: 'greet' }
+      ];
+      activePuzzle = { type: 'xmas-tree', items, placed: {}, selectedWord: null };
+      renderXmasTree();
+    }
+
+    function renderXmasTree() {
+      const p = activePuzzle;
+      const tray = p.items.filter(it => !p.placed[it.text]);
+      const buckets = [
+        { id: 'act', title: '🎄 聖誕活動', color: 'border-emerald-400 bg-emerald-50/80 text-emerald-900' },
+        { id: 'item', title: '🦃 食品／物品／人物', color: 'border-rose-400 bg-rose-50/80 text-rose-900' },
+        { id: 'greet', title: '💌 祝賀語', color: 'border-amber-400 bg-amber-50/80 text-amber-900' }
+      ];
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">聖誕機關 ①</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🎄 興高采烈佈置聖誕樹</h3>
+                <p class="text-sm font-semibold text-gray-600">把 9 顆聖誕詞彙彩球掛到正確的分類上，點亮樹頂金星！</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-200">
+              <div class="text-xs font-extrabold text-rose-800 mb-2">待掛上的聖誕彩球（點擊選取）：</div>
+              <div class="flex flex-wrap gap-2 min-h-[42px]">
+                ${tray.length === 0
+                  ? '<span class="text-sm font-bold text-emerald-700">✨ 彩球都掛上去了！按下方按鈕點亮聖誕樹吧！</span>'
+                  : tray.map(it => `
+                    <button onclick="xmasTreeSelect('${it.text}')" class="word-chip ${p.selectedWord === it.text ? 'selected' : ''}">
+                      🔴 ${it.text}
+                    </button>`).join('')
+                }
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${buckets.map(b => {
+                const list = p.items.filter(it => p.placed[it.text] === b.id);
+                return `
+                  <div onclick="xmasTreeDrop('${b.id}')" class="p-3.5 rounded-2xl border-4 border-dashed cursor-pointer min-h-[140px] ${b.color}">
+                    <div class="font-black text-sm mb-2 flex items-center justify-between">
+                      <span>${b.title}</span>
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-white">${list.length}/3</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${list.map(it => `<button onclick="event.stopPropagation(); xmasTreeRemove('${it.text}')" class="word-chip text-xs py-1 px-2.5">${it.text} ✕</button>`).join('')}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="xmasTreeCheck()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">⭐ 點亮聖誕之星</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function xmasTreeSelect(w) {
+      SoundEngine.playClick();
+      activePuzzle.selectedWord = activePuzzle.selectedWord === w ? null : w;
+      renderXmasTree();
+    }
+
+    function xmasTreeDrop(cat) {
+      if (!activePuzzle.selectedWord) {
+        showToast('👆 請先點選上方的聖誕彩球詞卡！');
+        return;
+      }
+      SoundEngine.playClick();
+      activePuzzle.placed[activePuzzle.selectedWord] = cat;
+      activePuzzle.selectedWord = null;
+      renderXmasTree();
+    }
+
+    function xmasTreeRemove(w) {
+      SoundEngine.playClick();
+      delete activePuzzle.placed[w];
+      renderXmasTree();
+    }
+
+    function xmasTreeCheck() {
+      const p = activePuzzle;
+      if (Object.keys(p.placed).length < p.items.length) {
+        SoundEngine.playWrong();
+        showToast('還有彩球沒有掛到樹上喔！');
+        return;
+      }
+      const wrong = p.items.filter(it => p.placed[it.text] !== it.cat);
+      if (wrong.length === 0) {
+        markLockSolved('christmas', 'tree', '⭐ 聖誕之星鑰匙');
+      } else {
+        SoundEngine.playWrong();
+        wrong.forEach(w => delete p.placed[w.text]);
+        renderXmasTree();
+        showToast(`有 ${wrong.length} 顆彩球掛錯分類囉，已退回上方再試一次！`);
+      }
+    }
+
+    // ---------- Puzzle: Christmas Lock 3 (Idiom Meanings + Sentence Reorder) ----------
+    function openXmasWindow() {
+      const blocks = ['高樓大廈上', '掛滿了', '五彩繽紛的', '聖誕燈飾，', '叫人', '目不暇接。'];
+      activePuzzle = {
+        type: 'xmas-window',
+        m1: '',
+        m2: '',
+        targetBlocks: blocks,
+        shuffled: ['聖誕燈飾，', '高樓大廈上', '目不暇接。', '五彩繽紛的', '叫人', '掛滿了'],
+        chosenIdx: []
+      };
+      renderXmasWindow();
+    }
+
+    function renderXmasWindow() {
+      const p = activePuzzle;
+      const usedSet = new Set(p.chosenIdx);
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">聖誕機關 ③</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">🌃 點亮高樓聖誕燈飾</h3>
+                <p class="text-sm font-semibold text-gray-600">先認識兩個寫作好詞，再把詞語塊排成通順的例句！</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Step 1: Idiom meanings -->
+            <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 space-y-3">
+              <div class="font-black text-sm text-sky-900">第一步：選出兩個寫作好詞的意思</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white p-3 rounded-xl border border-sky-200 space-y-2">
+                  <div class="font-black text-base text-rose-700">✨ 「目不暇接」的意思是：</div>
+                  <button onclick="activePuzzle.m1='ok'; renderXmasWindow()" class="w-full text-left px-3 py-2 rounded-xl border-2 text-sm font-bold cursor-pointer ${p.m1==='ok'?'bg-emerald-100 border-emerald-500 text-emerald-900':'bg-gray-50 border-gray-200'}">
+                    A. 美麗的事物太多，眼睛看不過來
+                  </button>
+                  <button onclick="activePuzzle.m1='no'; renderXmasWindow()" class="w-full text-left px-3 py-2 rounded-xl border-2 text-sm font-bold cursor-pointer ${p.m1==='no'?'bg-rose-100 border-rose-400 text-rose-900':'bg-gray-50 border-gray-200'}">
+                    B. 天氣太冷，不想張開眼睛
+                  </button>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-sky-200 space-y-2">
+                  <div class="font-black text-base text-rose-700">🎉 「興高采烈」的意思是：</div>
+                  <button onclick="activePuzzle.m2='no'; renderXmasWindow()" class="w-full text-left px-3 py-2 rounded-xl border-2 text-sm font-bold cursor-pointer ${p.m2==='no'?'bg-rose-100 border-rose-400 text-rose-900':'bg-gray-50 border-gray-200'}">
+                    A. 垂頭喪氣，沒有精神
+                  </button>
+                  <button onclick="activePuzzle.m2='ok'; renderXmasWindow()" class="w-full text-left px-3 py-2 rounded-xl border-2 text-sm font-bold cursor-pointer ${p.m2==='ok'?'bg-emerald-100 border-emerald-500 text-emerald-900':'bg-gray-50 border-gray-200'}">
+                    B. 非常高興、充滿精神的樣子
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Reorder -->
+            <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 space-y-2.5">
+              <div class="font-black text-sm text-amber-900">第二步：按順序點擊詞語塊，重組《節日篇》聖誕例句！</div>
+              <div class="min-h-[54px] p-3 rounded-xl bg-white border-2 border-dashed border-amber-400 flex flex-wrap gap-2 items-center">
+                ${p.chosenIdx.length === 0
+                  ? '<span class="text-sm font-bold text-gray-400">請依序點擊下方的詞語塊…</span>'
+                  : p.chosenIdx.map((sIdx, pos) => `
+                    <button onclick="xmasWinRemove(${pos})" class="word-chip bg-amber-100 border-amber-400">${p.shuffled[sIdx]} ✕</button>
+                  `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${p.shuffled.map((txt, sIdx) => `
+                  <button onclick="xmasWinPick(${sIdx})" class="word-chip ${usedSet.has(sIdx) ? 'used' : ''}">${txt}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="xmasWinCheck()" class="cute-btn cute-btn-green px-6 py-2.5 text-base">✨ 開啟高樓燈飾</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function xmasWinPick(sIdx) {
+      SoundEngine.playClick();
+      activePuzzle.chosenIdx.push(sIdx);
+      renderXmasWindow();
+    }
+
+    function xmasWinRemove(pos) {
+      SoundEngine.playClick();
+      activePuzzle.chosenIdx.splice(pos, 1);
+      renderXmasWindow();
+    }
+
+    function xmasWinCheck() {
+      const p = activePuzzle;
+      if (p.m1 !== 'ok' || p.m2 !== 'ok') {
+        SoundEngine.playWrong();
+        showToast('請先正確選出「目不暇接」和「興高采烈」的意思喔！');
+        return;
+      }
+      const formed = p.chosenIdx.map(i => p.shuffled[i]).join('');
+      const target = p.targetBlocks.join('');
+      if (formed === target) {
+        markLockSolved('christmas', 'window', '✨ 彩燈開關鑰匙');
+      } else {
+        SoundEngine.playWrong();
+        showToast('句子順序還差一點點喔！提示：「高樓大廈上」開頭，「目不暇接。」結尾。');
+      }
+    }
+
+    // ---------- Final Lock 4: Sentence Reorder + Guided Creative Writing ----------
+    function openFinalWritingPuzzle(festId) {
+      const configs = {
+        cny: {
+          title: '🚪 ④ 終極寫作鎖：我的春節微日記',
+          partATitle: '第一關（句子重組）：把打亂的詞塊排成通順的例句',
+          shuffled: ['進行大掃除，', '煥然一新。', '我們', '把家裏打掃得', '分工合作'],
+          target: '我們分工合作進行大掃除，把家裏打掃得煥然一新。',
+          partBTitle: '第二關（寫作逃脫任務）：寫一段話分享你的春節（至少 10 字，並包含 2 個或以上春節詞彙）',
+          starters: [
+            '春節到了，我和家人一起……',
+            '大年初一，我穿上新衣去拜年，祝大家……',
+            '逛年宵市場時，那裏人山人海，我們還看到……'
+          ],
+          chips: ['大掃除', '貼春聯', '吃年夜飯', '逛年宵市場', '人山人海', '拜年', '討紅包', '年糕', '花車', '五彩繽紛', '煙火', '目不轉睛', '萬事如意', '龍馬精神', '學業進步']
+        },
+        midautumn: {
+          title: '🚪 ④ 終極寫作月門：中秋寫作魔法',
+          partATitle: '第一關（句子重組）：排好這句用「一邊……一邊……」寫的好句',
+          shuffled: ['一邊聽爸爸', '我們', '講嫦娥奔月的故事。', '一邊賞月，'],
+          target: '我們一邊賞月，一邊聽爸爸講嫦娥奔月的故事。',
+          partBTitle: '第二關（寫作逃脫任務）：用學到的詞彙或句式寫一段中秋夜（至少 10 字，並包含 2 個或以上中秋詞彙）',
+          starters: [
+            '中秋節的晚上，月亮又圓又亮，我們一邊……一邊……',
+            '玩具店裏既有……，也有……',
+            '我們帶着水果和月餅到公園賞月，還提着……'
+          ],
+          chips: ['賞月', '玩燈籠', '賞花燈', '綵燈會', '月餅', '柚子', '楊桃', '又圓又亮', '人月兩團圓', '既有', '也有', '一邊', '講嫦娥奔月的故事']
+        },
+        christmas: {
+          title: '🚪 ④ 終極寫作門：聖誕賀卡與節日分享',
+          partATitle: '第一關（句子重組）：把聖誕卡的溫暖故事排好順序',
+          shuffled: ['送給媽媽，', '十分驚喜。', '弟弟畫了一張', '讓媽媽', '聖誕卡'],
+          target: '弟弟畫了一張聖誕卡送給媽媽，讓媽媽十分驚喜。',
+          partBTitle: '第二關（寫作逃脫任務）：寫一張溫暖的聖誕卡或聖誕日記（至少 10 字，並包含 2 個或以上聖誕詞彙）',
+          starters: [
+            '親愛的媽媽：聖誕快樂！我和你一起佈置聖誕樹……',
+            '聖誕節當天，我們吃了一頓豐富的聖誕大餐，還看到……',
+            '街道上掛滿了五彩繽紛的聖誕燈飾，叫人……'
+          ],
+          chips: ['聖誕快樂', '新年進步', '佈置聖誕樹', '興高采烈', '聖誕大餐', '火雞', '聖誕卡', '十分驚喜', '聖誕禮物', '聖誕燈飾', '五彩繽紛', '目不暇接', '聖誕老人']
+        }
+      };
+
+      activePuzzle = {
+        type: 'final-door',
+        festId,
+        cfg: configs[festId],
+        chosenIdx: [],
+        partADone: false,
+        draftText: ''
+      };
+      renderFinalWriting();
+    }
+
+    function renderFinalWriting() {
+      const p = activePuzzle;
+      const usedSet = new Set(p.chosenIdx);
+      const formed = p.chosenIdx.map(i => p.cfg.shuffled[i]).join('');
+      if (formed === p.cfg.target) {
+        p.partADone = true;
+      }
+
+      const detected = detectFestivalWords(p.festId, p.draftText);
+      const charCount = p.draftText.replace(/\s+/g, '').length;
+      const readyToSubmit = p.partADone && charCount >= 10 && detected.length >= 2;
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">終極逃脫密碼門</span>
+                <h3 class="text-xl font-black text-gray-900 mt-1">${p.cfg.title}</h3>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Part A -->
+            <div class="p-3.5 rounded-2xl border-2 ${p.partADone ? 'bg-emerald-50 border-emerald-400' : 'bg-amber-50 border-amber-300'} space-y-2">
+              <div class="font-black text-sm flex items-center justify-between">
+                <span>${p.cfg.partATitle}</span>
+                ${p.partADone ? '<span class="text-emerald-700">✅ 第一關完成！</span>' : ''}
+              </div>
+              <div class="min-h-[48px] p-2.5 rounded-xl bg-white border-2 border-dashed border-amber-400 flex flex-wrap gap-2 items-center">
+                ${p.chosenIdx.length === 0
+                  ? '<span class="text-sm font-bold text-gray-400">依序點擊下方詞語塊組成完整句子…</span>'
+                  : p.chosenIdx.map((sIdx, pos) => `
+                    <button onclick="finalRemoveBlock(${pos})" class="word-chip ${p.partADone ? 'bg-emerald-100 border-emerald-400' : 'bg-amber-100 border-amber-400'}">
+                      ${p.cfg.shuffled[sIdx]}${p.partADone ? '' : ' ✕'}
+                    </button>`).join('')
+                }
+              </div>
+              ${!p.partADone ? `
+                <div class="flex flex-wrap gap-2">
+                  ${p.cfg.shuffled.map((txt, sIdx) => `
+                    <button onclick="finalPickBlock(${sIdx})" class="word-chip ${usedSet.has(sIdx) ? 'used' : ''}">${txt}</button>
+                  `).join('')}
+                </div>` : ''}
+            </div>
+
+            <!-- Part B -->
+            <div class="p-3.5 rounded-2xl bg-pink-50/70 border-2 border-pink-300 space-y-2.5">
+              <div class="font-black text-sm text-pink-900">${p.cfg.partBTitle}</div>
+
+              <!-- Starter Templates -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold text-pink-800">寫作開頭幫手：</span>
+                ${p.cfg.starters.map((st, idx) => `
+                  <button onclick="applyStarter(${idx})" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-pink-300 hover:bg-pink-100 text-pink-900 cursor-pointer">
+                    ✏️ 靈感 ${idx + 1}
+                  </button>`).join('')}
+              </div>
+
+              <!-- Clickable Vocab Chips -->
+              <div class="flex flex-wrap gap-1.5">
+                ${p.cfg.chips.map(w => `
+                  <button data-writing-chip="${w}" onclick="insertWritingWord('${w}')" class="word-chip text-xs py-1 px-2.5 ${detected.includes(w) ? 'bg-emerald-100 border-emerald-400 text-emerald-900' : ''}">
+                    ＋${w}
+                  </button>`).join('')}
+              </div>
+
+              <textarea id="final-writing-input" rows="4" oninput="updateWritingDraft(this.value)"
+                placeholder="點擊上方詞語卡或寫作靈感，開始寫下你的節日短文吧！"
+                class="w-full p-3 rounded-xl border-2 border-pink-300 focus:border-pink-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">${p.draftText}</textarea>
+
+              <!-- Live Progress Indicators -->
+              <div id="writing-meter" class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-full ${charCount >= 10 ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-gray-600 border'}">
+                    字數：${charCount} / 10 字 ${charCount >= 10 ? '✅' : ''}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full ${detected.length >= 2 ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-gray-600 border'}">
+                    已用節日詞彙：${detected.length} / 2 個 ${detected.length >= 2 ? '✨' : ''}
+                  </span>
+                </div>
+                <span class="text-pink-700">${detected.length > 0 ? `偵測到：${detected.join('、')}` : ''}</span>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button id="btn-submit-writing" onclick="submitFinalWriting()" class="cute-btn ${readyToSubmit ? 'cute-btn-green' : ''} px-6 py-2.5 text-base">
+                🔓 提交寫作，開啟逃脫大門！
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function detectFestivalWords(festId, text) {
+      if (!text) return [];
+      const words = getAllFestivalWords(festId);
+      const found = [];
+      words.forEach(w => {
+        if (text.includes(w) && !found.includes(w)) found.push(w);
+      });
+      return found;
+    }
+
+    function finalPickBlock(sIdx) {
+      SoundEngine.playClick();
+      activePuzzle.chosenIdx.push(sIdx);
+      const formed = activePuzzle.chosenIdx.map(i => activePuzzle.cfg.shuffled[i]).join('');
+      if (formed === activePuzzle.cfg.target) {
+        SoundEngine.playCorrect();
+        showToast('🌟 第一關句子重組完成！請繼續完成下方寫作任務！');
+      } else if (activePuzzle.chosenIdx.length === activePuzzle.cfg.shuffled.length) {
+        SoundEngine.playWrong();
+        showToast('句子順序好像不太對，點詞語塊退回再排一次！');
+      }
+      renderFinalWriting();
+    }
+
+    function finalRemoveBlock(pos) {
+      if (activePuzzle.partADone) return;
+      SoundEngine.playClick();
+      activePuzzle.chosenIdx.splice(pos, 1);
+      renderFinalWriting();
+    }
+
+    function updateWritingDraft(val) {
+      activePuzzle.draftText = val;
+      const detected = detectFestivalWords(activePuzzle.festId, val);
+      const charCount = val.replace(/\s+/g, '').length;
+      document.querySelectorAll('[data-writing-chip]').forEach(el => {
+        const w = el.getAttribute('data-writing-chip');
+        if (detected.includes(w)) {
+          el.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+        } else {
+          el.classList.remove('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+        }
+      });
+      const meter = document.getElementById('writing-meter');
+      if (meter) {
+        meter.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-full ${charCount >= 10 ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-gray-600 border'}">
+              字數：${charCount} / 10 字 ${charCount >= 10 ? '✅' : ''}
+            </span>
+            <span class="px-2.5 py-1 rounded-full ${detected.length >= 2 ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-gray-600 border'}">
+              已用節日詞彙：${detected.length} / 2 個 ${detected.length >= 2 ? '✨' : ''}
+            </span>
+          </div>
+          <span class="text-pink-700">${detected.length > 0 ? `偵測到：${detected.join('、')}` : ''}</span>`;
+      }
+      const btn = document.getElementById('btn-submit-writing');
+      if (btn) {
+        if (activePuzzle.partADone && charCount >= 10 && detected.length >= 2) {
+          btn.classList.add('cute-btn-green');
+        } else {
+          btn.classList.remove('cute-btn-green');
+        }
+      }
+    }
+
+    function insertWritingWord(word) {
+      SoundEngine.playClick();
+      const ta = document.getElementById('final-writing-input');
+      const cur = activePuzzle.draftText || '';
+      activePuzzle.draftText = cur + word;
+      if (ta) {
+        ta.value = activePuzzle.draftText;
+        ta.focus();
+      }
+      updateWritingDraft(activePuzzle.draftText);
+    }
+
+    function applyStarter(idx) {
+      SoundEngine.playClick();
+      const text = activePuzzle.cfg.starters[idx].replace(/……/g, '');
+      activePuzzle.draftText = text;
+      const ta = document.getElementById('final-writing-input');
+      if (ta) {
+        ta.value = text;
+        ta.focus();
+      }
+      updateWritingDraft(text);
+    }
+
+    function submitFinalWriting() {
+      const p = activePuzzle;
+      if (!p.partADone) {
+        SoundEngine.playWrong();
+        showToast('請先完成第一關「句子重組」喔！');
+        return;
+      }
+      const text = (p.draftText || '').trim();
+      const charCount = text.replace(/\s+/g, '').length;
+      const detected = detectFestivalWords(p.festId, text);
+      if (charCount < 10) {
+        SoundEngine.playWrong();
+        showToast('請至少寫滿 10 個字，把節日故事寫得更豐富吧！');
+        return;
+      }
+      if (detected.length < 2) {
+        SoundEngine.playWrong();
+        showToast(`請至少使用 2 個${BOOKLET_DATA[p.festId].name}詞彙（可點擊上方 ＋詞彙卡 加入）！`);
+        return;
+      }
+
+      const f = BOOKLET_DATA[p.festId];
+      state.writings.unshift({
+        id: Date.now(),
+        festId: p.festId,
+        festName: f.name,
+        text,
+        matchedWords: detected,
+        dateStr: new Date().toLocaleDateString('zh-HK')
+      });
+      markLockSolved(p.festId, 'door', f.badgeTitle);
+    }
+
+    // ---------- Victory Modal ----------
+    function openVictoryModal(festId) {
+      const f = BOOKLET_DATA[festId];
+      const latest = state.writings.find(w => w.festId === festId);
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card text-center space-y-4">
+            <div class="flex justify-center">${getMascotSVG(festId, 110)}</div>
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 border-2 border-amber-400 font-black text-amber-900">
+              ${f.badgeTitle}
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-gray-900">🎉 恭喜！成功逃出「${f.name}密室」！</h3>
+            <p class="text-base font-bold text-gray-700">
+              你已經掌握了 ${f.name} 的重要詞彙和寫作好句，作品也已收藏進「我的作品集」！
+            </p>
+            ${latest ? `
+              <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-left space-y-2">
+                <div class="text-xs font-extrabold text-amber-800">✍️ 你剛創作的${f.name}佳作：</div>
+                <p class="text-base font-bold text-gray-900">${latest.text}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${latest.matchedWords.map(w => `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✨ ${w}</span>`).join('')}
+                </div>
+              </div>` : ''}
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="closeModal(); goHub();" class="cute-btn cute-btn-gold text-base px-5 py-2.5">
+                🎪 前往其他節日密室
+              </button>
+              <button onclick="closeModal();" class="cute-btn cute-btn-sec text-base px-5 py-2.5">
+                👀 欣賞通關後的美麗場景
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 10. VOCABULARY REFERENCE MODAL (📖 節日寫作寶典) & PORTFOLIO MODAL
+    // =========================================================================
+    let activeVocabTab = 'cny';
+
+    function openVocabBook(tab) {
+      SoundEngine.playClick();
+      if (tab) activeVocabTab = tab;
+      else if (state.screen !== 'hub') activeVocabTab = state.screen;
+      renderVocabBook();
+    }
+
+    function renderVocabBook() {
+      const f = BOOKLET_DATA[activeVocabTab];
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-gray-900">📖 節日寫作寶典（點擊詞語可發音 🔊）</h3>
+                <p class="text-sm font-semibold text-gray-600">節日相關詞語、祝賀語與重點例句</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-2">
+              ${['cny', 'midautumn', 'christmas'].map(id => {
+                const item = BOOKLET_DATA[id];
+                const isAct = id === activeVocabTab;
+                return `<button onclick="SoundEngine.playClick(); activeVocabTab='${id}'; renderVocabBook();"
+                  class="cute-btn ${isAct ? '' : 'cute-btn-sec'} text-sm px-4 py-1.5">
+                  ${id === 'cny' ? '🏮 一、春節' : (id === 'midautumn' ? '🌕 二、中秋節' : '🎄 三、聖誕節')}
+                </button>`;
+              }).join('')}
+            </div>
+
+            <!-- Categories -->
+            <div class="space-y-3">
+              ${f.categories.map(cat => `
+                <div class="p-3.5 rounded-2xl bg-amber-50/75 border-2 border-amber-200">
+                  <div class="font-black text-sm text-amber-900 mb-2">📌 ${cat.label}（共 ${cat.words.length} 個）</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${cat.words.map(w => `<button onclick="speakWord('${w}')" class="word-chip text-sm py-1 px-3">🔊 ${w}</button>`).join('')}
+                  </div>
+                </div>`).join('')}
+            </div>
+
+            <!-- Example Sentences -->
+            <div class="p-3.5 rounded-2xl bg-pink-50/70 border-2 border-pink-200 space-y-2.5">
+              <div class="font-black text-sm text-pink-900">✍️ 精選例句與寫作好詞提示</div>
+              ${f.sentences.map((s, idx) => `
+                <div class="p-3 rounded-xl bg-white border border-pink-200 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-sm sm:text-base text-gray-900">${idx + 1}. ${highlightIdioms(s.text, s.idioms)}</p>
+                    <p class="text-xs font-bold text-pink-700 mt-1">💡 ${s.note}</p>
+                  </div>
+                  <button onclick="speakWord('${s.text}')" class="cute-btn cute-btn-sec text-xs px-2.5 py-1 shrink-0">🔊</button>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function openPortfolio() {
+      SoundEngine.playClick();
+      const escapedCount = ['cny', 'midautumn', 'christmas'].filter(id => state.progress[id].locks.door).length;
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-gray-900">📝 我的節日寫作作品集</h3>
+                <p class="text-sm font-semibold text-gray-600">已獲得勳章：${escapedCount} / 3 枚・累計完成 ${state.writings.length} 篇節日寫作</p>
+              </div>
+              <button onclick="closeModal()" class="cute-btn cute-btn-sec px-3 py-1 text-sm">✕</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              ${['cny', 'midautumn', 'christmas'].map(id => {
+                const earned = state.progress[id].locks.door;
+                const f = BOOKLET_DATA[id];
+                return `
+                  <div class="p-3 rounded-2xl border-2 text-center ${earned ? 'bg-amber-50 border-amber-400' : 'bg-gray-100 border-gray-200 opacity-60'}">
+                    <div class="text-2xl">${earned ? '🏆' : '🔒'}</div>
+                    <div class="font-black text-xs sm:text-sm mt-1">${f.name}勳章</div>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            ${state.writings.length === 0 ? `
+              <div class="p-8 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-center space-y-2">
+                <div class="text-4xl">✏️</div>
+                <p class="font-bold text-gray-700">你還沒有提交過寫作喔！進入任意節日密室，完成最後的「終極寫作門」，你的佳作就會出現在這裏！</p>
+              </div>
+            ` : `
+              <div class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                ${state.writings.map(w => `
+                  <div class="p-3.5 rounded-2xl bg-white border-2 border-amber-200 space-y-2 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-amber-800">
+                      <span>🎊 ${w.festName}密室作品</span>
+                      <span>${w.dateStr}</span>
+                    </div>
+                    <p class="text-base font-bold text-gray-900">${w.text}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${w.matchedWords.map(kw => `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✨ ${kw}</span>`).join('')}
+                    </div>
+                  </div>`).join('')}
+              </div>
+              <div class="flex justify-end">
+                <button onclick="copyAllWritings()" class="cute-btn cute-btn-gold text-sm px-5 py-2">📋 複製全部作品</button>
+              </div>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function copyAllWritings() {
+      SoundEngine.playClick();
+      const txt = state.writings.map(w => `【${w.festName}】（${w.dateStr}）\n${w.text}\n使用詞彙：${w.matchedWords.join('、')}`).join('\n\n');
+      try {
+        navigator.clipboard.writeText(txt).then(() => showToast('📋 已複製全部節日作品！'));
+      } catch (e) {
+        showToast('已整理好作品內容！');
+      }
+    }
+
+    // Boot App
+    renderApp();
+  </script>
+</body>
+</html>
