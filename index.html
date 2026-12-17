@@ -782,6 +782,46 @@
       .md\:justify-start { justify-content: flex-start; }
       .md\:text-left { text-align: left; }
     }
+
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pb-10 { padding-bottom: 2.5rem; }
+
+    .site-footer-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid var(--panel-border);
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .social-pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .social-patreon { background: #FF424D; }
+    .social-youtube { background: #DC2626; }
+    .social-instagram { background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); }
   </style>
 </head>
 <body data-theme="hub">
@@ -839,7 +879,35 @@
   </header>
 
   <!-- Main View Container -->
-  <main id="app-root" class="relative z-20 max-w-6xl mx-auto px-3 sm:px-5 pb-14"></main>
+  <main id="app-root" class="relative z-20 max-w-6xl mx-auto px-3 sm:px-5 pb-6"></main>
+
+  <!-- Compact Brand & Social Footer -->
+  <footer class="relative z-20 max-w-6xl mx-auto px-3 sm:px-5 pb-10">
+    <div class="cute-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="footer-logo" src="images/sumeducation_logo.png" alt="Sum's Education 童你童心" class="site-footer-logo" />
+        <div class="min-w-0">
+          <div class="font-black text-sm truncate" style="color: var(--text-main);">Sum's Education 童你童心</div>
+          <div class="text-xs font-semibold truncate" style="color: var(--text-sub);">兒童中文詞彙與寫作互動樂園</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://www.patreon.com/c/sum_educationhk" target="_blank" rel="noopener noreferrer" class="social-pill social-patreon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M14.82 2.41c-3.96 0-7.18 3.24-7.18 7.21 0 3.96 3.22 7.18 7.18 7.18 3.95 0 7.18-3.22 7.18-7.18 0-3.97-3.23-7.21-7.18-7.21zM2 21.6h3.5V2.41H2V21.6z"/></svg>
+          <span>Patreon</span>
+        </a>
+        <a href="https://www.youtube.com/@sumeducationhk" target="_blank" rel="noopener noreferrer" class="social-pill social-youtube">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a href="https://www.instagram.com/sum_educationhk/" target="_blank" rel="noopener noreferrer" class="social-pill social-instagram">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
 
   <!-- Modals Container -->
   <div id="modal-root"></div>
